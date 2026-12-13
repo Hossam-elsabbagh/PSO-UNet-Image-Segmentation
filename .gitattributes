@@ -4,3 +4,16 @@
 *.jpeg binary
 *.pdf binary
 *.ipynb text eol=lf
+
+# Retain the original bytes of hashed measurements, histories and training protocol.
+*.docx binary
+*.npz binary
+*.zip binary
+enhanced/runs/** -text
+enhanced/evidence/** -text
+enhanced/archive/** -text
+enhanced/final_phase.py -text
+enhanced/reports/*.csv -text
+results/optimizer_campaign/** -text
+results/phase2/** -text
+research_paper/supplement/** -text

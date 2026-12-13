@@ -1,5 +1,9 @@
 # Phase 1 Run Status
 
+> This is the October Phase 1 record. The December study is complete with 312/312 epochs and all 15 checkpoints evaluated. See [project status](../PROGRESS.md) and the [final technical report](../enhanced/reports/FINAL_TECHNICAL_REPORT.pdf).
+
+## Archived Phase 1 details
+
 **Verified on:** 31 October 2026 (Africa/Cairo)
 
 **Project:** DSAI 403 Project 08, PSO-UNet-Image-Segmentation

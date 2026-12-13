@@ -1,0 +1,17 @@
+sample_id,dice,iou,tp,fp,fn
+Abyssinian_100,0.0,0.0,0,0,2458
+Abyssinian_105,0.0,0.0,0,0,1105
+Abyssinian_107,0.0,0.0,0,0,3165
+Abyssinian_109,0.0,0.0,0,0,2735
+Abyssinian_111,0.0,0.0,0,0,2137
+Abyssinian_116,0.0,0.0,0,0,3366
+Abyssinian_118,0.0,0.0,0,0,3611
+Abyssinian_119,0.0,0.0,0,0,2650
+Abyssinian_11,0.0,0.0,0,0,1523
+Abyssinian_125,0.0,0.0,0,0,1597
+Abyssinian_128,0.0,0.0,0,0,1495
+Abyssinian_132,0.0,0.0,0,0,483
+Abyssinian_133,0.0,0.0,0,0,2212
+Abyssinian_139,0.0,0.0,0,0,1420
+Abyssinian_13,0.0,0.0,0,0,2483
+Abyssinian_140,0.0,0.0,0,0,1229

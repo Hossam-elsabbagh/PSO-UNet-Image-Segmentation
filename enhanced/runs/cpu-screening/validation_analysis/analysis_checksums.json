@@ -1,0 +1,15 @@
+{
+  "analysis_manifest.json": "ebf0709c05bec907823192c8510a1a6403aed2996f9162ed141c8fee5acc30ca",
+  "fixed_panel_masks.npz": "78d864f31b713852e470fba603d6021d04cecfb7c63f0a4db5a25f0ddf98eb4d",
+  "paired_cases.csv": "23c6687c6f079d4c666869e61a7436658e045b3ec45b2232a6dabbd0a2f3e58d",
+  "search_and_promotion.pdf": "8fff20e2aa97d5e313281261dc1a8886afbf1414e06015ac8fcbf2800cc06312",
+  "search_and_promotion.png": "101483d68cb9b4ae6f6b8507bfc6ce8f73c343a6e586eef0634461bbd51dda89",
+  "segmentation_errors.pdf": "7f93cf503d91c33b1f56420a645ddb21b07d6a758f917246b9411a74b74f3caa",
+  "segmentation_errors.png": "c09d0ce4cd077ae5bbb355559298bb70776609b9076d17d44e86a67068497958",
+  "segmentation_masks.pdf": "a170da904b45d07c3e1e8d0f8e61ebf1b0a836922105ea737022922a04c29fcc",
+  "segmentation_masks.png": "52cc6912a8fcfed723e5fb39e07e8a4b1f6c2f0236a15f4f0f01f25ddbbf10fa",
+  "validation_comparison.pdf": "d6b431e891d742b63bb61bffd9fb4dc32d0fc2245d7573af6e7c228104fadf82",
+  "validation_comparison.png": "17116ba481958de230fded194033e4700c9ca2c708eed72f4e3e9841391d835f",
+  "validation_inference_per_seed.csv": "cd81b3ea9bb07014f29efdaed4d955a2cdf4c99365b5bea8038096c96dec0ed2",
+  "validation_per_image.csv": "e1f84249d7a30563299911bafc547f402099a3a680ec3a60026ee9bf834d0690"
+}

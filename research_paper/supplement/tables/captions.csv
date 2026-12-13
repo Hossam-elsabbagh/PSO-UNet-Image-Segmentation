@@ -1,0 +1,12 @@
+﻿file,caption
+table_1_screen.csv,Table 1. Earlier screening results in percent. Each pair of columns gives mean validation and test Dice. Selection used validation only. Bold entries identify the three selected tracks.
+table_2_params.csv,Table 2. Final training settings. Learning rate refers to the decoder for transfer models. Decay is the AdamW coefficient. The wide control reused the BA settings.
+table_3_ablate.csv,Table 3. Controlled training experiments. Entries give mean validation Dice across three seeds. The small study used 128 training images at 64 pixels for three epochs. The medium study used 192 images at 96 pixels for four epochs.
+table_4_calib.csv,"Table 4. Validation Dice (%) at the final epoch, the selected epoch, after averaging both views at 0.50 and after selecting the cutoff. Each column averages the same three seeds."
+table_5_final.csv,"Table 5. Official test reassessment. Means and sample standard deviations are in percent across seeds 501–503. Each run scored 3,669 test photographs. Bold entries indicate the highest means."
+table_6_seeds.csv,Table 6. Selected epoch / test Dice (%) by training seed.
+table_7_coverage.csv,Table 7. Label coverage at the scoring resolution. The two constant predictors use only the reference masks.
+table_8_contrast.csv,Table 8. Reference pixel accuracy and gains (Δ) in percentage points. The original runs used seed 42. The refits used seeds 501–503.
+table_9_papers.csv,"Table 9. Selected published results and the FA reassessment (%). A dash denotes a metric absent from that result row. The rows use different labels, splits or domains."
+table_A1_phase_results.csv,"Table A1. Phase 1, seed 42."
+table_A2_phase_results.csv,"Table A2. Final phase, seeds 501–503."

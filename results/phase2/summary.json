@@ -1,0 +1,14 @@
+{
+  "images": 3669,
+  "improved": 2714,
+  "regressed": 945,
+  "tied": 10,
+  "mean_dice_delta": 0.046223682940140634,
+  "dice_delta_quantiles_05_50_95": [
+    -0.08292605932536654,
+    0.028691947144442898,
+    0.23874998535238195
+  ],
+  "selected_study_arm": "deep",
+  "study_seconds": 541.0603255000897
+}

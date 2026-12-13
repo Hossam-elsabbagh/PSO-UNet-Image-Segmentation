@@ -1,0 +1,47 @@
+{
+  "actual_fit": true,
+  "fit": {
+    "bce_weight": 0.5,
+    "best_epoch": 1,
+    "best_validation_dice": 0.4671771077913581,
+    "best_validation_iou": 0.3253879872108909,
+    "best_validation_loss": 0.6586974933743477,
+    "checkpoint_path": null,
+    "completed_epochs": 1,
+    "history": [
+      {
+        "epoch": 1,
+        "epoch_seconds": 1.8326693999115378,
+        "train_dice": 0.5192550905445343,
+        "train_iou": 0.38151981763460135,
+        "train_loss": 0.6496049761772156,
+        "train_valid_images": 24,
+        "val_dice": 0.4671771077913581,
+        "val_iou": 0.3253879872108909,
+        "val_loss": 0.6586974933743477,
+        "val_valid_images": 32
+      }
+    ],
+    "model": {
+      "architecture": "residual",
+      "base_channels": 4,
+      "depth": 3,
+      "dropout": 0.2713238854351978
+    },
+    "model_parameters": 32541,
+    "parameters": {
+      "dropout": 0.2713238854351978,
+      "learning_rate": 0.0003795472289380403,
+      "weight_decay": 4.919277736720747e-05
+    },
+    "peak_gpu_bytes": null,
+    "phase": "proxy",
+    "seed": 271,
+    "training_seconds": 1.8327052001841366
+  },
+  "point": [
+    0.5264219416678251,
+    0.5426477708703956,
+    0.5383802686029482
+  ]
+}

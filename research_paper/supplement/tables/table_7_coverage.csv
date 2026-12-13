@@ -1,0 +1,7 @@
+﻿Measure,Validation,Test
+Images,736,"3,669"
+Mean ignored area (%),11.32,12.29
+Pet share of valid pixels (%),33.70,34.56
+All-background accuracy (%),66.30,65.44
+All-foreground Dice (%),47.81,48.32
+Images with adjacent labels,12,21

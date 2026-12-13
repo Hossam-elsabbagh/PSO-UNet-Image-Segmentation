@@ -1,0 +1,5 @@
+﻿Reference,Acc. (%),Δ FA,Δ ABC,Δ BA
+Original fixed,87.99,+10.68,+10.63,+10.58
+Original PSO,90.89,+7.78,+7.73,+7.68
+Fixed refit,87.87,+10.80,+10.75,+10.70
+Wide refit,95.99,+2.67,+2.62,+2.57

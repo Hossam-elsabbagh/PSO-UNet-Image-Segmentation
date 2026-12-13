@@ -1,0 +1,6 @@
+﻿Metric,Fixed,PSO
+Pixel accuracy,87.99%,90.89%
+Dice,80.84%,85.47%
+IoU,70.71%,77.33%
+Acc. gain (pp),Ref.,+2.90
+Relative gain,Ref.,+3.30%

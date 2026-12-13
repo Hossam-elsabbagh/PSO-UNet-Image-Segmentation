@@ -1,0 +1,8 @@
+{
+  "dice": 0.9248229944043689,
+  "flip_tta": false,
+  "images": 576,
+  "iou": 0.8728624913427565,
+  "pixel_accuracy": 0.9596640666325887,
+  "threshold": 0.5
+}

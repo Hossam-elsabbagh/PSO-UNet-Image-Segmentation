@@ -1,0 +1,404 @@
+{
+  "signature": "78a2f003da0b2c0b69380efc70ed9c71b4f45fa70be5a732e53b8b13b81c515d",
+  "metric": "mean per-image validation Dice (maximize)",
+  "minimum_absolute_gain": 0.01,
+  "test": "previously inspected Oxford official test, final reassessment only",
+  "stage_budgets": [
+    5,
+    6,
+    7
+  ],
+  "search_seeds": [
+    42
+  ],
+  "final_seeds": [
+    501
+  ],
+  "torch": "2.5.1+cpu",
+  "numpy": "2.4.6",
+  "pillow": "11.3.0",
+  "torchvision": "0.20.1+cpu",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "threads": 4,
+  "device": "cpu",
+  "config": {
+    "project": {
+      "name": "PSO-UNet-Image-Segmentation",
+      "phase": 1,
+      "seed": 42
+    },
+    "dataset": {
+      "name": "Oxford-IIIT Pet",
+      "root": "data/raw",
+      "image_size": 128,
+      "validation_ratio": 0.2,
+      "batch_size": 16
+    },
+    "model": {
+      "name": "CompactUNet",
+      "input_channels": 3,
+      "output_channels": 1,
+      "encoder_channels": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "bottleneck_channels": 128,
+      "dropout": 0.1
+    },
+    "training": {
+      "epochs": 8,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "optimizer": "AdamW",
+      "bce_weight": 0.5,
+      "dice_weight": 0.5,
+      "prediction_threshold": 0.5,
+      "device": "auto"
+    },
+    "pso": {
+      "enabled": true,
+      "particles": 3,
+      "evaluation_rounds": 2,
+      "candidate_epochs": 2,
+      "inertia": 0.7,
+      "cognitive": 1.5,
+      "social": 1.5,
+      "learning_rate_bounds": [
+        0.0001,
+        0.003
+      ],
+      "dropout_bounds": [
+        0.0,
+        0.3
+      ],
+      "weight_decay_bounds": [
+        1e-06,
+        0.001
+      ]
+    }
+  },
+  "proxy_train_indices": [
+    85,
+    186,
+    495,
+    630,
+    932,
+    1105,
+    1308,
+    1846,
+    1893,
+    1964,
+    2087,
+    2946,
+    3097,
+    3527,
+    3544,
+    3672
+  ],
+  "proxy_validation_indices": [
+    95,
+    145,
+    155,
+    218,
+    361,
+    1264,
+    1721,
+    1932,
+    2090,
+    2419,
+    2525,
+    3047,
+    3246,
+    3277,
+    3531,
+    3573
+  ],
+  "refit_train_indices": [
+    85,
+    186,
+    495,
+    630,
+    932,
+    1105,
+    1308,
+    1846,
+    1893,
+    1964,
+    2087,
+    2946,
+    3097,
+    3527,
+    3544,
+    3672
+  ],
+  "confirmation_indices": [
+    17,
+    124,
+    144,
+    387,
+    564,
+    578,
+    726,
+    821,
+    1532,
+    1823,
+    1868,
+    2630,
+    2710,
+    2846,
+    2915,
+    3251
+  ],
+  "proxy_epochs": 1,
+  "refit_epochs": 1,
+  "broad": {
+    "PSO": [
+      {
+        "w": 0.45,
+        "c1": 1.8,
+        "c2": 1.1,
+        "vmax": 0.2,
+        "topology": "ring"
+      },
+      {
+        "w": 0.85,
+        "c1": 1.2,
+        "c2": 1.9,
+        "vmax": 0.6
+      }
+    ],
+    "GWO": [
+      {
+        "schedule": 0.65,
+        "repair": "reflect"
+      },
+      {
+        "schedule": 1.5
+      }
+    ],
+    "ACO": [
+      {
+        "q": 0.2,
+        "xi": 0.6
+      },
+      {
+        "q": 0.8,
+        "xi": 1.15
+      }
+    ],
+    "ABC": [
+      {
+        "limit": 2,
+        "phi": 0.65,
+        "bias": 0.6
+      },
+      {
+        "limit": 9,
+        "phi": 1.6,
+        "bias": 1.7
+      }
+    ],
+    "FA": [
+      {
+        "beta": 0.7,
+        "gamma": 0.4,
+        "alpha": 0.35,
+        "decay": 0.8
+      },
+      {
+        "beta": 1.2,
+        "gamma": 2.0,
+        "alpha": 0.12,
+        "decay": 0.98
+      }
+    ],
+    "WOA": [
+      {
+        "schedule": 0.7,
+        "spiral": 0.5
+      },
+      {
+        "schedule": 1.5,
+        "spiral": 1.5
+      }
+    ],
+    "BA": [
+      {
+        "fmax": 1.0,
+        "loudness": 0.65,
+        "pulse": 0.85,
+        "alpha": 0.85,
+        "gamma": 1.3,
+        "local": 0.06
+      },
+      {
+        "fmin": 0.1,
+        "fmax": 3.0,
+        "loudness": 0.98,
+        "pulse": 0.25,
+        "alpha": 0.98,
+        "gamma": 0.5,
+        "local": 0.22
+      }
+    ],
+    "CS": [
+      {
+        "discovery": 0.15,
+        "step": 0.025,
+        "levy": 1.3
+      },
+      {
+        "discovery": 0.4,
+        "step": 0.15,
+        "levy": 1.75
+      }
+    ],
+    "GA": [
+      {
+        "tournament": 2,
+        "crossover": 0.75,
+        "mutation": 0.5,
+        "sigma": 0.2,
+        "blend": 0.35,
+        "elites": 1
+      },
+      {
+        "tournament": 4,
+        "crossover": 1.0,
+        "mutation": 0.2,
+        "sigma": 0.07,
+        "blend": 0.05,
+        "elites": 2
+      }
+    ],
+    "DE": [
+      {
+        "f": 0.55,
+        "cr": 0.65,
+        "strategy": "best"
+      },
+      {
+        "f": 0.85,
+        "cr": 0.95,
+        "dither": 0.15
+      }
+    ],
+    "HS": [
+      {
+        "hmcr": 0.75,
+        "par": 0.5,
+        "bandwidth": 0.14,
+        "decay": 0.9
+      },
+      {
+        "hmcr": 0.97,
+        "par": 0.2,
+        "bandwidth": 0.04,
+        "decay": 0.98
+      }
+    ],
+    "RANDOM": [
+      {},
+      {}
+    ]
+  },
+  "defaults": {
+    "PSO": {
+      "w": 0.7,
+      "c1": 1.5,
+      "c2": 1.5,
+      "vmax": 0.35,
+      "topology": "global"
+    },
+    "GWO": {
+      "schedule": 1.0,
+      "repair": "clip"
+    },
+    "ACO": {
+      "q": 0.5,
+      "xi": 0.85
+    },
+    "ABC": {
+      "limit": 5,
+      "phi": 1.0,
+      "bias": 1.0
+    },
+    "FA": {
+      "beta": 1.0,
+      "gamma": 1.0,
+      "alpha": 0.2,
+      "decay": 0.95
+    },
+    "WOA": {
+      "schedule": 1.0,
+      "spiral": 1.0
+    },
+    "BA": {
+      "fmin": 0.0,
+      "fmax": 2.0,
+      "loudness": 0.9,
+      "pulse": 0.5,
+      "alpha": 0.95,
+      "gamma": 0.9,
+      "local": 0.1
+    },
+    "CS": {
+      "discovery": 0.25,
+      "step": 0.05,
+      "levy": 1.5
+    },
+    "GA": {
+      "tournament": 3,
+      "crossover": 0.9,
+      "mutation": 0.3333,
+      "sigma": 0.12,
+      "blend": 0.2,
+      "elites": 1
+    },
+    "DE": {
+      "f": 0.7,
+      "cr": 0.9,
+      "strategy": "rand",
+      "dither": 0.0
+    },
+    "HS": {
+      "hmcr": 0.9,
+      "par": 0.3,
+      "bandwidth": 0.08,
+      "decay": 1.0
+    },
+    "RANDOM": {}
+  },
+  "splits": {
+    "train": "42fc17c05d7dd0783b7b6fcde894fc72606030877f5bc646bcd2cdafb76fbbda",
+    "validation": "3852bd7ebcc1cb1db1ff3dcce9429c7adc332a4030ce1b073c8519a2e2f4ff9e",
+    "test": "ce9b4d72e36a1af141c30d3ff98219626ba915ec91a8d3209cac13b0d0e4560a"
+  },
+  "training_content_sha256": "607d2d9e7a8bd7d8dd05d655dfbd69266e58fbffacbb375a2e26d73361bf6e5d",
+  "limits": {
+    "broad_configurations": 3,
+    "focused_configurations": 2,
+    "extended_configurations": 1,
+    "max_expansion_rounds": 1,
+    "restart_count_per_stage_configuration": 0,
+    "plateau_queries": 8,
+    "automatic_retries": 0,
+    "max_refit_configurations_per_method": 2
+  },
+  "code_sha256": {
+    "run_optimizer_campaign.py": "0d7c92b043c98480f68e25f21cc7b5f74867beb13a5d78ee5360de2ba44d6380",
+    "src/optimizers.py": "7ff1417e67e0bc864671ac5f143e725831cb4e7a85225c721027580eb6223d2b",
+    "src/train.py": "10e93a95ef1ce2ce0495deb9ef821f6cab0a3e53a0a0f4b9f8f86216817a2dbf",
+    "src/unet.py": "f87c42efcbff595b2280d18f5f833b7e20b24cc515f19d834b789b01285c29c8",
+    "src/preprocessing.py": "12b8bb255bf9058cd2481cc5811fc59845b8e3d808f9b534e2dbd62fa9740b36",
+    "src/metrics.py": "cb5d22b69c6d569fc789abed17bce3664342f7631eaf40d6ae7f78fa852cf917",
+    "src/losses.py": "c44f00dd71029c80dcd8439583869ca65062925872276c9e5100b2e7975bcc65",
+    "src/dataset.py": "5bbc4fd8b76a5b8c80415028e97dc162c9f59eac25a11f6f9e4901ec1223813a",
+    "src/pso.py": "4a9baa9aa919c0840deb8c20e2aeb627cb10ce183615b136e9c5998a6dd9b9b5",
+    "src/optimizer_evidence.py": "92dce8e95d57159b006dedbf779db5126a9729d4e2c495163a4f692cf65b97a9"
+  }
+}

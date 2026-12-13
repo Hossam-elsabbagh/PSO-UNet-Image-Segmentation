@@ -1,0 +1,27 @@
+{
+  "protocol": {
+    "campaign": "5f0fed2d56ae882f51c077163cfdad28da22958493c3d2e02acfd475086c0321",
+    "parameters": {
+      "learning_rate": 0.0005012121354141427,
+      "dropout": 0.16846622834292704,
+      "weight_decay": 3.641776358217896e-06
+    },
+    "seed": 502
+  },
+  "result": {
+    "method": "HS",
+    "track": "equal",
+    "seed": 502,
+    "parameters": {
+      "learning_rate": 0.0005012121354141427,
+      "dropout": 0.16846622834292704,
+      "weight_decay": 3.641776358217896e-06
+    },
+    "validation_dice": 0.6661197015351624,
+    "validation_iou": 0.5163446199197532,
+    "epochs": 6,
+    "seconds": 67.13871259998996,
+    "checkpoint": "checkpoints/HS_equal_502.pt",
+    "sha256": "8c75533169b010f394fe6b5b8b0789e0958321ae375c5da5ba5be04ab30e7b54"
+  }
+}

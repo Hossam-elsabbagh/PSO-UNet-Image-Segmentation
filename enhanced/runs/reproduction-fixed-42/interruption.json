@@ -1,0 +1,6 @@
+{
+  "status": "interrupted_after_calibration",
+  "reason": "First full-data epoch measured 827.7 seconds under concurrent local CPU load. Retain completed epochs and checkpoint.",
+  "completed_epochs": 1,
+  "checkpoint_sha256": "167638d93711ba1a3cc26072764e777f09cc86fec340bd8a1f2f4bf50bd3026c"
+}

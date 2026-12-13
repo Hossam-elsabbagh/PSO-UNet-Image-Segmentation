@@ -1,0 +1,30 @@
+{
+  "methods": [
+    "PSO",
+    "GWO",
+    "ACO",
+    "ABC",
+    "FA",
+    "WOA",
+    "BA",
+    "CS",
+    "GA",
+    "DE",
+    "HS",
+    "RANDOM"
+  ],
+  "leaderboard_rows": 25,
+  "test_images_per_model": 3669,
+  "standalone_tests": "passed",
+  "standalone_smoke": "passed",
+  "rendered_pdf_page_sha256": [
+    "f5104fc848e301a4e6ba19924d5e800a44a21900d12debd660b1c375b1ccfffa",
+    "0e2d3a2e040dfd3bb847e769eb0c4c83bedc82f9250307fe277823669d4aeebd",
+    "a121df71e6b835e905ca003a7fe2c7bb55f66d30818b8a546487f543f98193fb",
+    "116814c5d70511645f7c571b471c57dd0a7939fd5ea32eb6f4550d6e8e53a962",
+    "15d9331472b4156faa18d8b732a7f55dc3ab9adcf7b2653442db0965b98d46ed",
+    "f558c54b75f3816cda7aa15802f12ad06c568ddcdfd796b49841df5aa7ed4613"
+  ],
+  "leaderboard_sha256": "bc6b35e374430012b2be6ad6c71be55349114b9090afdbc11f310020fd7fcee1",
+  "report_sha256": "e3bdbcf2db122243593da6e220e8702fde488aec29775edc5aed18e9ca9b755d"
+}

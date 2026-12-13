@@ -1,0 +1,66 @@
+{
+  "dataset": "synthetic",
+  "methods": [
+    "PSO",
+    "GWO",
+    "ACO",
+    "ABC",
+    "FA",
+    "WOA",
+    "BA",
+    "CS",
+    "GA",
+    "DE",
+    "HS",
+    "RANDOM"
+  ],
+  "variants": 1,
+  "population": 4,
+  "budget": 5,
+  "search_seeds": [
+    42
+  ],
+  "promotion_seeds": [
+    311
+  ],
+  "refit_seeds": [
+    501
+  ],
+  "allow_test": false,
+  "proxy": {
+    "train": 4,
+    "validation": 4,
+    "resolution": 16,
+    "epochs": 1,
+    "batch": 2,
+    "model": {
+      "architecture": "residual",
+      "base_channels": 4,
+      "depth": 3
+    }
+  },
+  "promote": {
+    "train": 4,
+    "validation": 4,
+    "resolution": 16,
+    "epochs": 1,
+    "batch": 2,
+    "model": {
+      "architecture": "residual",
+      "base_channels": 4,
+      "depth": 3
+    }
+  },
+  "refit": {
+    "train": 4,
+    "validation": 4,
+    "resolution": 16,
+    "epochs": 1,
+    "batch": 2,
+    "model": {
+      "architecture": "residual",
+      "base_channels": 4,
+      "depth": 3
+    }
+  }
+}

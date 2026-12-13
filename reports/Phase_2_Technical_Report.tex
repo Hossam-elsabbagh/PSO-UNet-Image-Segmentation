@@ -1,0 +1,336 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=16mm]{geometry}
+\usepackage{amsmath,booktabs,tabularx,graphicx,xcolor,caption,microtype}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\captionsetup{font=small,labelfont=bf,hypcap=false}
+\definecolor{heading}{HTML}{122B44}
+\newcommand{\reportfigure}[3]{%
+  \begin{center}
+  \IfFileExists{../results/#1}{\includegraphics[width=#2\linewidth]{../results/#1}}{%
+    \IfFileExists{results/#1}{\includegraphics[width=#2\linewidth]{results/#1}}{%
+      \IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}{%
+        \fbox{\parbox{.86\linewidth}{Archived figure path: \texttt{\detokenize{#1}}}}}}}
+  \captionof{figure}{#3}
+  \end{center}}
+% Add your team names and IDs here before submission.
+\newcommand{\teamnames}{}
+\begin{document}
+{\LARGE\bfseries\color{heading} Nature-Inspired Hyperparameter Search\\[-1pt]
+for U-Net Pet Segmentation\par}
+\vspace{3pt}
+{\small DSAI 403 Nature-Inspired Computation \enspace|\enspace
+Project 08 \enspace|\enspace Phase 2 Technical Report\par}
+\teamnames
+\vspace{3pt}\hrule\vspace{2pt}
+
+We compare eleven nature-inspired and evolutionary optimizers for three U-Net
+training hyperparameters on Oxford-IIIT Pet. The study asks whether a search-selected
+configuration improves foreground overlap over a fixed AdamW recipe and uniform
+random search under matched query budgets. The equal-budget leader was Artificial
+Bee Colony (ABC), with mean test Dice of 0.6846 versus 0.6673 for the fixed recipe.
+The extended Bat Algorithm (BA) reached 0.6925 and was the only configuration
+whose adjusted gain bounds cleared the one-point practical threshold against the
+fixed recipe. All reported scores come from archived experiment artifacts.
+
+\section{Summary of Phase 1}
+A full-width Compact U-Net segmented RGB pet photographs at \(128\times128\).
+The baseline and PSO-selected model each trained for eight epochs on 2,944 images,
+using 736 examples for validation and 3,669 for final test evaluation. PSO scored
+0.8547 Dice and 0.7733 IoU on test, compared with 0.8084 and 0.7071 for the fixed
+recipe. Its six-query search plus final training took 70.1 minutes, versus
+27.0 minutes for the baseline. This comparison used one seed. The Phase 2
+campaign uses a narrower network, smaller training subsets and three refit seeds.
+
+\section{Complete NIC implementation}
+Each candidate \(u\in[0,1]^3\) decodes to
+\[
+\big(10^{-4+u_1\log_{10}(30)},\
+       0.30u_2,\
+       10^{-6+3u_3}\big),
+\]
+for learning rate, bottleneck dropout probability and AdamW weight decay.
+The shared ranges are \(10^{-4}\) to \(3\times10^{-3}\), 0 to 0.30, and
+\(10^{-6}\) to \(10^{-3}\). Uniform random search independently samples
+this normalized cube.
+
+For PSO \cite{pso}, \(x_i\) and \(v_i\) denote position and velocity.
+The personal best \(p_i\) and neighborhood best \(g_i\) guide the next proposal.
+The implementation clips velocity to the configured limit and repairs positions
+at the boundary. The global and ring variants change the source of \(g_i\).
+\[
+v_i^{t+1}=\operatorname{clip}_{[-v_{\max},v_{\max}]}
+ \big(wv_i^t + c_1r_1\odot(p_i-x_i^t) + c_2r_2\odot(g_i-x_i^t)\big),
+\qquad
+x_i^{t+1}=\operatorname{clip}_{[0,1]}(x_i^t+v_i^{t+1}).
+\]
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Method & Implemented search mechanism \\
+\midrule
+PSO \cite{pso} & Inertia, personal and global or ring attraction, velocity limits. \\
+GWO \cite{gwo} & Positions guided by the three highest-ranked wolves, with a decaying exploration coefficient. \\
+ACO \cite{aco} & Continuous ACOR samples coordinate-wise Gaussians around a ranked solution archive. \\
+ABC \cite{abc} & Employed and onlooker mutations, with scout replacement after abandonment. \\
+FA \cite{fa} & Attraction to one brighter peer per sweep and a random displacement. \\
+WOA \cite{woa} & Encircling the best, movement toward a random whale, and spiral proposals. \\
+BA \cite{ba} & Frequency and velocity updates, local pulse walks, and loudness-based acceptance. \\
+CS \cite{cs} & L\'evy proposals compete with random nests, with periodic abandonment of weak nests. \\
+GA \cite{ga} & Real-valued tournament selection, blend crossover, Gaussian mutation and elitism. \\
+DE \cite{de} & Differential mutation with either a random or best base and binomial crossover. \\
+HS \cite{hs} & Harmony memory selection, pitch perturbation and uniform coordinate sampling. \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Optimizers and the proposal rules used in this campaign.}
+\end{center}
+
+\clearpage
+\section{Complete AI model}
+Compact U-Net \cite{unet} uses RGB inputs, encoder widths 8, 16, 32 and 64,
+a 128-channel bottleneck with tunable dropout, and a symmetric decoder with skip
+connections. A \(1\times1\) convolution yields one foreground logit per pixel.
+AdamW updates model weights in batches of 16 \cite{adamw}. The loss averages
+masked binary cross-entropy with logits and masked soft Dice loss, with equal
+weights. All final checkpoints are chosen at the epoch with highest validation Dice.
+
+The Oxford-IIIT Pet dataset covers 37 cat and dog breeds \cite{pets}. Development
+membership comes from a fixed split of the official 3,680-image trainval set
+into 2,944 training and 736 validation images. RGB uses bilinear resizing and
+values in \([0,1]\). Trimaps use nearest-neighbor resizing. Label 1 is pet,
+label 2 is background, and label 3 is excluded from the loss and overlap metrics.
+Training uses a joint horizontal flip of the image and masks.
+
+\section{Integration between NIC and AI}
+A search method proposes a candidate. A fresh proxy U-Net trains for two
+epochs and returns its highest validation Dice as fitness. The proxy uses
+96 training and 96 validation images at \(64\times64\). Within a search run,
+exactly repeated points can reuse the stored fitness. Each query consumes
+budget, including cache hits.
+
+The selected hyperparameters are used for fresh \(96\times96\) refits with
+512 training images and 640 validation images drawn from outside the proxy
+validation pool. The 96 proxy training images are nested in the refit
+training pool. The refits use six epochs and seeds 501, 502 and 503.
+Configuration and checkpoint selection use development evidence. The archive
+registers the frozen checkpoint selections before scoring the 3,669 official
+test images, which had previously been inspected in the earlier PSO study.
+
+\section{Optimization experiments}
+Every optimizer and the random search reference \cite{random} use search seeds
+42, 137 and 271. Three broad control variants receive 12 queries per seed.
+The two best broad controls by mean proxy Dice advance to 16 queries per seed
+with changed population sizes. One extension uses the best focused controls at
+population 10 and 24 queries per seed. Each track takes the best eligible cohort
+by mean proxy Dice and uses the configuration returned by its median-scoring
+seed. If the extension retains the same configuration, the track reuses the
+equal-budget refits.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Stage & Cohorts per method & Queries per seed and cohort & Queries per method & Fits overall \\
+\midrule
+Broad & 3 & 12 & 108 & 1,286 \\
+Focused & 2 & 16 & 96 & 1,129 \\
+Extension & 1 & 24 & 72 & 854 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Budget per method and recorded proxy fits summed across all 12 search methods.}
+\end{center}
+The equal-budget comparison allocates 204 queries per method. The extended
+track adds 72. Across the campaign the logs record 3,312 queries and 3,269
+actual fits. Candidate time sums the measured times recorded per query, including
+the short cache-hit calls. Refit and inference times are separate.
+
+\reportfigure{optimizer_campaign/sensitivity_scaling.png}{0.95}
+{Archived optimizer control sensitivity and proxy search budget scaling.}
+
+\clearpage
+\section{Baseline versus NIC comparison}
+The fixed reference uses learning rate \(10^{-3}\), dropout 0.10 and
+weight decay \(10^{-4}\). Uniform random search follows the same candidate
+and refit budgets as the other search methods. Each row summarizes three
+refit seeds. The extended column reports test Dice after allowing the
+additional cohort to compete for selection.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{Fixed or equal-budget track} & Extended \\
+\cmidrule(lr){2-6}\cmidrule(l){7-7}
+Method & Val.\ Dice & Test Dice & Seed SD & Test IoU & vs.\ fixed (pp) & Test Dice \\
+\midrule
+Fixed & 0.6703 & 0.6673 & 0.0042 & 0.5208 & +0.00 & -- \\
+PSO & 0.6686 & 0.6644 & 0.0019 & 0.5182 & -0.29 & 0.6593 \\
+GWO & 0.6676 & 0.6669 & 0.0060 & 0.5197 & -0.04 & 0.6669 \\
+ACO & 0.4457 & 0.4425 & 0.3815 & 0.3458 & -22.48 & 0.6593 \\
+ABC & 0.6819 & \textbf{0.6846} & 0.0211 & 0.5426 & +1.74 & 0.6846 \\
+FA & 0.6753 & 0.6743 & 0.0220 & 0.5297 & +0.70 & 0.6593 \\
+WOA & 0.6742 & 0.6753 & 0.0211 & 0.5323 & +0.81 & 0.6753 \\
+BA & 0.6673 & 0.6623 & 0.0009 & 0.5149 & -0.50 & \textbf{0.6925} \\
+CS & 0.6691 & 0.6643 & 0.0009 & 0.5171 & -0.30 & 0.6643 \\
+GA & 0.6739 & 0.6728 & 0.0153 & 0.5281 & +0.55 & 0.6593 \\
+DE & 0.6685 & 0.6707 & 0.0219 & 0.5273 & +0.34 & 0.6593 \\
+HS & 0.6673 & 0.6623 & 0.0009 & 0.5149 & -0.50 & 0.6593 \\
+Random & 0.6669 & 0.6632 & 0.0046 & 0.5153 & -0.41 & 0.6632 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Archived development and test metrics. SD is the sample standard deviation of seed-level test Dice.}
+\end{center}
+\reportfigure{optimizer_campaign/comparison.png}{0.98}
+{Archived equal-budget test comparison and extended-cohort proxy convergence.}
+
+\section{Evaluation metrics}
+For each image, Dice is \(2TP/(2TP+FP+FN)\) and IoU is
+\(TP/(TP+FP+FN)\). Foreground is predicted at a sigmoid threshold of 0.5.
+Only valid pixels count. When both valid foreground masks are empty, each
+overlap score is 1. The mean weights valid images equally.
+Paired differences compare the same refit seed and test image. The archived
+bootstrap draws 3,000 resamples using shared seed and image indices, with
+Bonferroni-adjusted percentile bounds. The decision threshold is +1 Dice
+percentage point against the fixed recipe.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Equal fits & Equal candidate s & Extra fits & Extra candidate s \\
+\midrule
+ABC & 203 & 765.8 & 72 & 321.9 \\
+BA & 204 & 554.4 & 72 & 193.7 \\
+PSO & 191 & 803.7 & 68 & 202.7 \\
+Random & 204 & 559.9 & 72 & 195.6 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Recorded search cost for selected comparisons on the four-thread CPU environment.}
+\end{center}
+
+\clearpage
+\section{Analysis of results}
+\textbf{Equal budget.} ABC ranked first with test Dice 0.6846, a gain of
+1.74 points over fixed and 2.14 points over random. Its adjusted bounds
+against fixed were \([-0.27,3.67]\) points. The observed gain exceeded the
+practical threshold, while the adjusted lower bound left the result
+inconclusive. Equal-budget PSO scored 0.6644, 0.29 points below fixed.
+
+\textbf{Additional search.} Extended BA achieved 0.6925 Dice and 0.5513
+IoU. Its gain of 2.52 points over fixed had adjusted bounds
+\([1.63,3.36]\), clearing the one-point threshold within this reassessment.
+It also gained 2.93 points against track-matched random search, with bounds
+\([2.29,3.51]\). Several methods retained earlier settings, and some
+extended selections had lower final test scores. Spending more queries can
+improve proxy fitness without improving the larger refit.
+
+ABC selected learning rate \(2.129\times10^{-3}\), dropout 0.298 and weight
+decay \(1.334\times10^{-5}\). Extended BA selected \(3.000\times10^{-3}\),
+0.0652 and \(4.534\times10^{-6}\), respectively.
+
+\section{Error analysis}
+Across the three matched refit seeds, extended BA improved mean Dice on
+2,289 images, regressed on 1,373 and tied on seven using a \(10^{-9}\)
+tolerance. The 5th, median and 95th percentiles of paired change were
+\(-0.0359\), \(+0.0080\) and \(+0.1691\). The largest regression,
+\texttt{pomeranian\_49}, lost 0.5562 Dice. Its average false-negative
+count grew from 544 to 2,312 valid pixels while false positives decreased,
+indicating substantial missed pet foreground.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Image & Fixed Dice & BA Dice & Change & BA FN \\
+\midrule
+\texttt{pomeranian\_49} & 0.8614 & 0.3053 & -0.5562 & 2,312 \\
+\texttt{english\_cocker\_spaniel\_64} & 0.8625 & 0.4764 & -0.3861 & 2,211 \\
+\texttt{Bengal\_7} & 0.7217 & 0.3935 & -0.3282 & 3,123 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Largest mean regressions for extended BA versus fixed. Values average over the three matched seeds.}
+\end{center}
+\reportfigure{optimizer_campaign/predictions_BA_extended.png}{0.62}
+{Archived extended BA examples. Masks in the panel use seed 501. The bottom row corresponds to the largest mean regression across seeds. Photos from Oxford-IIIT Pet \cite{pets}, CC BY-SA 4.0.}
+
+\clearpage
+\section{Additional experiment: PSO sensitivity}
+The earlier PSO study compares wide (four particles, two rounds, inertia 0.70),
+deep (two particles, four rounds, inertia 0.70) and low-inertia (two particles,
+four rounds, inertia 0.35) at eight queries per seed. Candidate fits used two
+epochs, 256 training and 128 validation examples, and \(64\times64\) inputs.
+The deep arm led in mean proxy Dice. Its per-seed picks were subsequently
+refit for four epochs and compared with the fixed recipe on the study
+validation set. PSO won one of three paired refits and averaged a
+0.51-point Dice gain. This measures sensitivity under the smaller study
+protocol and provides limited evidence about consistency.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Arm & Mean best validation Dice & Seed SD & Mean search s \\
+\midrule
+Wide & 0.6183 & 0.0264 & 59.2 \\
+Deep & 0.6321 & 0.0033 & 61.9 \\
+Low inertia & 0.6283 & 0.0037 & 59.3 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Equal-query PSO sensitivity results over seeds 42, 137 and 271.}
+\end{center}
+\reportfigure{phase2/search_study.png}{0.78}
+{Saved search sensitivity plot from the earlier PSO-only study.}
+
+\section{Updated source code}
+The campaign entry point is \texttt{run\_optimizer\_campaign.py}. Optimizer
+updates are in \texttt{src/optimizers.py}, the U-Net in \texttt{src/unet.py},
+and paired metrics in \texttt{src/optimizer\_evidence.py}. The accompanying
+\texttt{notebooks/phase2.ipynb} opens the saved protocol, search logs,
+leaderboard, per-image prediction summaries and historical PSO results.
+It can reproduce the report's comparisons without accessing raw data or weights.
+Compile this source twice with pdfLaTeX, or once with Tectonic, from the
+repository root or the \texttt{reports} directory. The figures load from the
+archived \texttt{results} paths.
+
+\section{Limitations and next steps}
+Three refit seeds and a single fixed set of development examples limit the
+precision of rankings. Proxy runs use smaller inputs, fewer training examples
+and fewer epochs than final refits. Broad and focused stages vary both the
+control settings and population size, so the campaign does not identify a
+causal effect of any one control. Equal query counts also give different
+actual training costs. Previously examined test images make the results a
+reassessment. A confirmatory study could freeze the leading settings, increase
+the number of independent seeds, and evaluate against an untouched set of pet images.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\bibitem{unet} O. Ronneberger, P. Fischer and T. Brox. \emph{U-Net: Convolutional Networks for Biomedical Image Segmentation}. MICCAI, 2015. \href{https://arxiv.org/abs/1505.04597}{Paper}.
+\bibitem{pets} O. M. Parkhi et al. \emph{Cats and Dogs}. CVPR, 2012. \href{https://www.robots.ox.ac.uk/~vgg/publications/2012/parkhi12a/}{Paper and dataset}.
+\bibitem{adamw} I. Loshchilov and F. Hutter. \emph{Decoupled Weight Decay Regularization}. ICLR, 2019. \href{https://arxiv.org/abs/1711.05101}{Paper}.
+\bibitem{pso} J. Kennedy and R. Eberhart. \emph{Particle swarm optimization}. ICNN, 1995. \href{https://doi.org/10.1109/ICNN.1995.488968}{DOI}.
+\bibitem{gwo} S. Mirjalili, S. M. Mirjalili and A. Lewis. \emph{Grey Wolf Optimizer}. Advances in Engineering Software, 2014. \href{https://doi.org/10.1016/j.advengsoft.2013.12.007}{DOI}.
+\bibitem{aco} K. Socha and M. Dorigo. \emph{Ant colony optimization for continuous domains}. European Journal of Operational Research, 2008. \href{https://doi.org/10.1016/j.ejor.2006.06.046}{DOI}.
+\bibitem{abc} D. Karaboga and B. Basturk. \emph{A powerful and efficient algorithm for numerical function optimization: artificial bee colony (ABC) algorithm}. Journal of Global Optimization, 2007. \href{https://doi.org/10.1007/s10898-007-9149-x}{DOI}.
+\bibitem{fa} X.-S. Yang. \emph{Firefly Algorithms for Multimodal Optimization}. SAGA, 2009. \href{https://doi.org/10.1007/978-3-642-04944-6_14}{DOI}.
+\bibitem{woa} S. Mirjalili and A. Lewis. \emph{The Whale Optimization Algorithm}. Advances in Engineering Software, 2016. \href{https://doi.org/10.1016/j.advengsoft.2016.01.008}{DOI}.
+\bibitem{ba} X.-S. Yang. \emph{A New Metaheuristic Bat-Inspired Algorithm}. Nature Inspired Cooperative Strategies for Optimization, 2010. \href{https://arxiv.org/abs/1004.4170}{Paper}.
+\bibitem{cs} X.-S. Yang and S. Deb. \emph{Cuckoo Search via L\'evy Flights}. NaBIC, 2009. \href{https://arxiv.org/abs/1003.1594}{Paper}.
+\bibitem{ga} J. H. Holland. \emph{Adaptation in Natural and Artificial Systems}. MIT Press, 1992 edition. \href{https://doi.org/10.7551/mitpress/1090.001.0001}{DOI}.
+\bibitem{de} R. Storn and K. Price. \emph{Differential Evolution}. Journal of Global Optimization, 1997. \href{https://doi.org/10.1023/A:1008202821328}{DOI}.
+\bibitem{hs} Z. W. Geem, J. H. Kim and G. V. Loganathan. \emph{A New Heuristic Optimization Algorithm: Harmony Search}. Simulation, 2001. \href{https://doi.org/10.1177/003754970107600201}{DOI}.
+\bibitem{random} J. Bergstra and Y. Bengio. \emph{Random Search for Hyper-Parameter Optimization}. JMLR, 2012. \href{https://jmlr.org/papers/v13/bergstra12a.html}{Paper}.
+\end{thebibliography}
+
+{\footnotesize
+\textbf{Archived evidence.}
+\texttt{results/results.csv} contains the original full-size comparison.
+\texttt{results/optimizer\_campaign/} contains the registered protocol,
+frozen selections, leaderboard, search runs, figures and per-image CSVs.
+\texttt{results/phase2/} contains the earlier PSO sensitivity and matched refits.
+The supplied EuroSAT technical report informed this document's organization.\par}
+\end{document}

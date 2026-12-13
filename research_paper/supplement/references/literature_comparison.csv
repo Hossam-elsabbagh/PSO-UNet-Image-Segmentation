@@ -1,0 +1,42 @@
+﻿source,locator,dataset_or_group,model,accuracy_pct,dice_pct,iou_pct,f1_pct,precision_pct,recall_pct,scope,source_link_or_path
+Project,Phase 1,Oxford-IIIT Pet,baseline,87.985285,80.843517,70.708459,,,,"Binary masked test, one seed",measurements/early_test.csv
+Project,Phase 1,Oxford-IIIT Pet,pso,90.88783,85.465885,77.332822,,,,"Binary masked test, one seed",measurements/early_test.csv
+Project,Final,Oxford-IIIT Pet,FA,98.665504,97.835774,96.354962,,,,"Binary masked test, three seeds",measurements/final_results.csv
+Project,Final,Oxford-IIIT Pet,ABC,98.615149,97.725643,96.203852,,,,"Binary masked test, three seeds",measurements/final_results.csv
+Project,Final,Oxford-IIIT Pet,BA,98.567115,97.659269,96.05996,,,,"Binary masked test, three seeds",measurements/final_results.csv
+Project,Final,Oxford-IIIT Pet,WIDE_UNET,95.994986,93.602367,89.479237,,,,"Binary masked test, three seeds",measurements/final_results.csv
+Project,Final,Oxford-IIIT Pet,FIXED,87.865082,80.694672,70.566199,,,,"Binary masked test, three seeds",measurements/final_results.csv
+[21],Table 2,Oxford-IIIT Pet,All foreground,,,45,,,,Mean segmentation accuracy is IoU,https://www.robots.ox.ac.uk/~vgg/publications/2012/parkhi12a/parkhi12a.pdf
+[21],Table 2,Oxford-IIIT Pet,Earlier method,,,61,,,,Mean segmentation accuracy is IoU,https://www.robots.ox.ac.uk/~vgg/publications/2012/parkhi12a/parkhi12a.pdf
+[21],Table 2,Oxford-IIIT Pet,Proposed method,,,65,,,,Mean segmentation accuracy is IoU,https://www.robots.ox.ac.uk/~vgg/publications/2012/parkhi12a/parkhi12a.pdf
+[28],Table 1,Oxford-IIIT Pet,U-Net,,,33.3,46.4,,,Three classes. F1 and IoU transcribed independently.,https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+[28],Table 1,Oxford-IIIT Pet,U-Net + VGG16,,,89.4,94.2,,,Three classes. F1 and IoU transcribed independently.,https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+[28],Table 1,Oxford-IIIT Pet,U-Net + InceptionV3,,,91.6,91.5,,,Three classes. F1 and IoU transcribed independently.,https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+[28],Table 1,Oxford-IIIT Pet,U-Net + ResNet-34,,,91.0,95.1,,,Three classes. F1 and IoU transcribed independently.,https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+[28],Table 1,Oxford-IIIT Pet,U-Net + DenseNet,,,91.5,95.3,,,Three classes. F1 and IoU transcribed independently.,https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+[28],Table 1,Oxford-IIIT Pet,U-Net + MobileNetV2,,,89.6,92.3,,,Three classes. F1 and IoU transcribed independently.,https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+[28],Table 2,Oxford-IIIT Pet,FPN + VGG16,,,95.91,97.88,,,Three classes. F1 and IoU transcribed independently.,https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+[28],Table 2,Oxford-IIIT Pet,FPN + InceptionV3,,,93.29,96.44,,,Three classes. F1 and IoU transcribed independently.,https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+[28],Table 2,Oxford-IIIT Pet,FPN + ResNet-34,,,94.1,96.88,,,Three classes. F1 and IoU transcribed independently.,https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+[28],Table 2,Oxford-IIIT Pet,FPN + DenseNet,,,92.73,96.12,,,Three classes. F1 and IoU transcribed independently.,https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+[28],Table 2,Oxford-IIIT Pet,FPN + MobileNetV2,,,90.79,94.98,,,Three classes. F1 and IoU transcribed independently.,https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+[28],Table 3,Oxford-IIIT Pet,U-Net ensemble,,,94.8,95.6,,,Three classes. F1 and IoU transcribed independently.,https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+[28],Table 3,Oxford-IIIT Pet,FPN ensemble,,,97.4,98.7,,,Three classes. F1 and IoU transcribed independently.,https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+[28],Table 4,Oxford-IIIT Pet,Fused U-Net and FPN,,,98.68,99.78,,,Three classes. F1 and IoU transcribed independently.,https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+[23],Table 1,Figshare MRI / Meningioma,PSO,99.86,94.14,89.02,,,,Validation. Jaccard index equals IoU.,https://doi.org/10.1007/978-3-031-70071-2_21
+[23],Table 1,Figshare MRI / Glioma,PSO,99.75,91.46,84.36,,,,Validation. Jaccard index equals IoU.,https://doi.org/10.1007/978-3-031-70071-2_21
+[23],Table 1,Figshare MRI / Pituitary,PSO,99.92,92.05,85.46,,,,Validation. Jaccard index equals IoU.,https://doi.org/10.1007/978-3-031-70071-2_21
+[23],Table 1,Figshare MRI / All images,"LR 0.001, dropout 0",99.83,92.53,86.21,,,,Validation. Jaccard index equals IoU.,https://doi.org/10.1007/978-3-031-70071-2_21
+[23],Table 1,Figshare MRI / All images,"LR 0.001, dropout 0.5",99.8,91.5,84.49,,,,Validation. Jaccard index equals IoU.,https://doi.org/10.1007/978-3-031-70071-2_21
+[23],Table 1,Figshare MRI / All images,PSO,99.85,93.12,87.22,,,,Validation. Jaccard index equals IoU.,https://doi.org/10.1007/978-3-031-70071-2_21
+[24],Table 2,MRI / T1,PSO-UNet,99.6,,,93.62,93.11,94.15,Individual modality or class,https://arxiv.org/pdf/2503.19152
+[24],Table 2,MRI / T2,PSO-UNet,99.61,,,93.64,95.28,92.05,Individual modality or class,https://arxiv.org/pdf/2503.19152
+[24],Table 2,MRI / T1Gd,PSO-UNet,99.45,,,91.02,92.65,89.44,Individual modality or class,https://arxiv.org/pdf/2503.19152
+[24],Table 2,MRI / FLAIR,PSO-UNet,99.68,,,94.75,95.47,94.05,Individual modality or class,https://arxiv.org/pdf/2503.19152
+[24],Table 2,MRI / Meningioma,PSO-UNet,99.89,,,96.85,96.75,96.96,Individual modality or class,https://arxiv.org/pdf/2503.19152
+[24],Table 2,MRI / Glioma,PSO-UNet,99.84,,,96.27,97.38,95.19,Individual modality or class,https://arxiv.org/pdf/2503.19152
+[24],Table 2,MRI / Pituitary,PSO-UNet,99.93,,,95.94,95.96,95.93,Individual modality or class,https://arxiv.org/pdf/2503.19152
+[22],Table 2,"PhC-U373, ISBI",U-Net,,,92.03,,,,Cell tracking challenge,https://arxiv.org/pdf/1505.04597
+[22],Table 2,"DIC-HeLa, ISBI",U-Net,,,77.56,,,,Cell tracking challenge,https://arxiv.org/pdf/1505.04597
+[24],Table 3,"BraTS 2021, Table 3",PSO-UNet,,95.78,91.94,,,,Dataset-level overlap,https://arxiv.org/pdf/2503.19152
+[24],Table 3,"Figshare, Table 3",PSO-UNet,,95.23,90.97,,,,Dataset-level overlap,https://arxiv.org/pdf/2503.19152

@@ -1,0 +1,7 @@
+﻿Setting,Small,Medium
+Plain U-Net,54.71,59.69
+Batch normalization,56.13,—
+Group normalization,69.85,71.16
+Residual + GroupNorm,70.72,71.68
+Focal loss,33.47,—
+Cosine decay,54.75,—

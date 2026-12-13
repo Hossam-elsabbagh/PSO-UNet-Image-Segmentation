@@ -1,0 +1,27 @@
+{
+  "test_access": false,
+  "replayed_validation": [
+    {
+      "recipe": "fixed",
+      "best_epoch": 7,
+      "checkpoint_sha256": "4cdee1869abb8e40bd3f9e1af526672974be9289c1ef28a4f01b709c9b6aeaf3",
+      "loss": 0.27882054642490717,
+      "dice": 0.8017228846244432,
+      "iou": 0.6946407035613399,
+      "valid_images": 736,
+      "skipped_batches": 0,
+      "batches": 46
+    },
+    {
+      "recipe": "pso",
+      "best_epoch": 8,
+      "checkpoint_sha256": "ccf15ec89e92050c9b7579c60e24a3926a5ad1a66ea80412c4a148cfb3975dbc",
+      "loss": 0.2159940982642381,
+      "dice": 0.8515598189703413,
+      "iou": 0.7667070670181737,
+      "valid_images": 736,
+      "skipped_batches": 0,
+      "batches": 46
+    }
+  ]
+}

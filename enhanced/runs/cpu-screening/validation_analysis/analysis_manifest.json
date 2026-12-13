@@ -1,0 +1,28 @@
+{
+  "analysis_code_sha256": "bc4f7f3fab17b26f7104dbf651f73a802ab89ee58c658d2ab9b86454e1024d32",
+  "boundary_tolerance_pixels": 2,
+  "device": "cpu",
+  "input_sha256": {
+    "completed.json": "0f61e90c3420e85985f1bb30bebe6a6f96d2f3aabecc274119c9fd3f7a06b7bd",
+    "promotion.csv": "3e7745bc304348eaa86f333749e333a6873a4d26e63e391c0c9c81d4fdb9e524",
+    "protocol.json": "11a0d9160b2f2b0e0c892db2db045f1ef6cdcafc1c563454470a18d252c73a62",
+    "search.csv": "e7d84fc8689c064d980ddc5201c66bc39e3fdf0154cbba336d896c8cb1539819",
+    "selection.json": "825ddacdee79258bfb7bf2b16a1c0e0a1df31a2a9771750d2140b2eafedd216d",
+    "validation_leaderboard.csv": "85829f1b612da2b22f225a83587c675b96d88475230142569409888bad40cae5",
+    "validation_per_seed.csv": "0845938790b689bc102bacebcae567612fe880fc68756be3b07fa15316fba8d6"
+  },
+  "metric_code_sha256": "935c8a11629ee47917017374af81c358115f64812baecd01f8004e6abc4e4f2a",
+  "official_test_access": false,
+  "panel_ids": [
+    "japanese_chin_181",
+    "saint_bernard_113",
+    "american_bulldog_173",
+    "Ragdoll_139"
+  ],
+  "panel_rule": "Midpoint of each area quartile under valid ground-truth foreground fraction, ties by ID.",
+  "panel_seed": 501,
+  "registered_protocol_sha256": "8396131185a0609de32582bb09b12cbb338ae94f39b71938482a17dc8728a7b3",
+  "scope": "official trainval, registered refit validation subset",
+  "threads": 2,
+  "threshold": 0.5
+}

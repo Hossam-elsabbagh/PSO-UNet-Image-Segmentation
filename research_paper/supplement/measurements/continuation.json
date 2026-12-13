@@ -1,0 +1,34 @@
+{
+  "completed_on_cpu": [
+    "ABC/501",
+    "ABC/502",
+    "BA/501",
+    "BA/502",
+    "BA/503",
+    "FA/501",
+    "FA/502",
+    "FIXED/501",
+    "WIDE_UNET/501"
+  ],
+  "gpu": "Tesla T4",
+  "input_sha256": "566173cd81303411dab98a4d7f51b92291297795751b1c93d78beb16a186c5c6",
+  "original_protocol": "9b1e17f234c42fc8c2b338213dcd626c103348b93d25fa8b3ae9014c406ba6ab",
+  "start_epochs": {
+    "ABC/501": 24,
+    "ABC/502": 24,
+    "ABC/503": 12,
+    "BA/501": 24,
+    "BA/502": 24,
+    "BA/503": 24,
+    "FA/501": 24,
+    "FA/502": 24,
+    "FA/503": 0,
+    "FIXED/501": 8,
+    "FIXED/502": 0,
+    "FIXED/503": 0,
+    "WIDE_UNET/501": 24,
+    "WIDE_UNET/502": 9,
+    "WIDE_UNET/503": 0
+  },
+  "torch": "2.11.0+cu130"
+}

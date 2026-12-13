@@ -22,3 +22,19 @@ tmp/
 phase1-results.zip
 notebooks/PSO-UNet-Image-Segmentation/
 NIC_Project8_PSO_UNet_Arabic_English.pdf
+
+# Published downloads and machine-local state
+/NIC_*.zip
+/NIC_*.zip.sha256
+/NIC_Final_Submission.zip.*
+/NIC_*.zip.part
+/research_paper/*.zip
+/.vscode/
+/enhanced/runs/final-three/
+/enhanced/runs/final-full/*
+!/enhanced/runs/final-full/protocol.json
+!/enhanced/runs/final-full/search/
+*.pid
+*.lock
+*.lock.txt
+~$*

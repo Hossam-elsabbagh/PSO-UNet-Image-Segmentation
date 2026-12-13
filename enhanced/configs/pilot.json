@@ -1,0 +1,70 @@
+{
+  "dataset": "Oxford-IIIT Pet",
+  "methods": [
+    "PSO",
+    "GWO",
+    "ACO",
+    "ABC",
+    "FA",
+    "WOA",
+    "BA",
+    "CS",
+    "GA",
+    "DE",
+    "HS",
+    "RANDOM"
+  ],
+  "variants": 2,
+  "population": 4,
+  "budget": 8,
+  "search_seeds": [
+    42,
+    137,
+    271
+  ],
+  "promotion_seeds": [
+    311
+  ],
+  "refit_seeds": [
+    501,
+    502,
+    503
+  ],
+  "allow_test": false,
+  "proxy": {
+    "train": 64,
+    "validation": 64,
+    "resolution": 64,
+    "epochs": 2,
+    "batch": 16,
+    "model": {
+      "architecture": "residual",
+      "base_channels": 4,
+      "depth": 3
+    }
+  },
+  "promote": {
+    "train": 160,
+    "validation": 96,
+    "resolution": 80,
+    "epochs": 3,
+    "batch": 16,
+    "model": {
+      "architecture": "residual",
+      "base_channels": 8,
+      "depth": 3
+    }
+  },
+  "refit": {
+    "train": 256,
+    "validation": 192,
+    "resolution": 96,
+    "epochs": 4,
+    "batch": 16,
+    "model": {
+      "architecture": "residual",
+      "base_channels": 8,
+      "depth": 3
+    }
+  }
+}

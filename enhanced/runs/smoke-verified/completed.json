@@ -1,0 +1,35 @@
+{
+  "checkpoints": {
+    "refit/ABC/501/best.pt": "f7f4c05aa94d74750ed67c582f053d03d55615079aa0458e7fb0234945c3e2c9",
+    "refit/ACO/501/best.pt": "f7f4c05aa94d74750ed67c582f053d03d55615079aa0458e7fb0234945c3e2c9",
+    "refit/BA/501/best.pt": "f7f4c05aa94d74750ed67c582f053d03d55615079aa0458e7fb0234945c3e2c9",
+    "refit/CS/501/best.pt": "f7f4c05aa94d74750ed67c582f053d03d55615079aa0458e7fb0234945c3e2c9",
+    "refit/DE/501/best.pt": "f7f4c05aa94d74750ed67c582f053d03d55615079aa0458e7fb0234945c3e2c9",
+    "refit/FA/501/best.pt": "f7f4c05aa94d74750ed67c582f053d03d55615079aa0458e7fb0234945c3e2c9",
+    "refit/FIXED/501/best.pt": "7e746c1908a65f05afe411fa70ff8db85f7e6207808148daf151823fe554238c",
+    "refit/GA/501/best.pt": "f7f4c05aa94d74750ed67c582f053d03d55615079aa0458e7fb0234945c3e2c9",
+    "refit/GWO/501/best.pt": "f7f4c05aa94d74750ed67c582f053d03d55615079aa0458e7fb0234945c3e2c9",
+    "refit/HS/501/best.pt": "f7f4c05aa94d74750ed67c582f053d03d55615079aa0458e7fb0234945c3e2c9",
+    "refit/PSO/501/best.pt": "f7f4c05aa94d74750ed67c582f053d03d55615079aa0458e7fb0234945c3e2c9",
+    "refit/RANDOM/501/best.pt": "f7f4c05aa94d74750ed67c582f053d03d55615079aa0458e7fb0234945c3e2c9",
+    "refit/WOA/501/best.pt": "f7f4c05aa94d74750ed67c582f053d03d55615079aa0458e7fb0234945c3e2c9"
+  },
+  "methods": [
+    "FIXED",
+    "PSO",
+    "GWO",
+    "ACO",
+    "ABC",
+    "FA",
+    "WOA",
+    "BA",
+    "CS",
+    "GA",
+    "DE",
+    "HS",
+    "RANDOM"
+  ],
+  "protocol": "9d95ce5bfc096c93dffccbeb1bc3a0ded218be403fd841e440d313d20cfe9f35",
+  "selection_sha256": "9231a1901ddff800f236524068558fcebd638d0e17a992e97c438dd7b974d27f",
+  "test_access": false
+}

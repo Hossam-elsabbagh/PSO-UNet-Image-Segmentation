@@ -1,0 +1,106 @@
+{
+  "code": {
+    "enhanced/experiment.py": "1c118c185f8a552a211bf7c8501688e914dd526469596f01af0ee21bed4c303c",
+    "enhanced/metrics.py": "935c8a11629ee47917017374af81c358115f64812baecd01f8004e6abc4e4f2a",
+    "enhanced/model.py": "aebfb151f29d5f6db68393773305446ee940302556169c31fbad5b400cc82771",
+    "enhanced/optimizers.py": "b05df43e5e9916745d65ecb04b74ab401aa2c9a7fe21d4f914251530559ba157",
+    "run_optimizer_campaign.py": "0d7c92b043c98480f68e25f21cc7b5f74867beb13a5d78ee5360de2ba44d6380",
+    "src/__init__.py": "a07243372e812a9dc55b03ce02702e40ef54a23fdaa65539679d95aa83d01bb5",
+    "src/config.py": "43c1eefc7d400515905838d32a06a1ecfcb63a51e64663ad6d5c1bc92acd00e8",
+    "src/dataset.py": "5bbc4fd8b76a5b8c80415028e97dc162c9f59eac25a11f6f9e4901ec1223813a",
+    "src/evaluate.py": "d3d106a6a9621958f39cbbd1814ce6b7202997db278257ec04ca59d75f1bdf9b",
+    "src/losses.py": "c44f00dd71029c80dcd8439583869ca65062925872276c9e5100b2e7975bcc65",
+    "src/metrics.py": "cb5d22b69c6d569fc789abed17bce3664342f7631eaf40d6ae7f78fa852cf917",
+    "src/optimizer_evidence.py": "92dce8e95d57159b006dedbf779db5126a9729d4e2c495163a4f692cf65b97a9",
+    "src/optimizers.py": "7ff1417e67e0bc864671ac5f143e725831cb4e7a85225c721027580eb6223d2b",
+    "src/preprocessing.py": "12b8bb255bf9058cd2481cc5811fc59845b8e3d808f9b534e2dbd62fa9740b36",
+    "src/pso.py": "4a9baa9aa919c0840deb8c20e2aeb627cb10ce183615b136e9c5998a6dd9b9b5",
+    "src/train.py": "10e93a95ef1ce2ce0495deb9ef821f6cab0a3e53a0a0f4b9f8f86216817a2dbf",
+    "src/unet.py": "f87c42efcbff595b2280d18f5f833b7e20b24cc515f19d834b789b01285c29c8",
+    "src/utils.py": "aa6e81ac142e92448b1ed81de2e06fb1de5d53bf6bd5ce1eefe45e6542412567",
+    "src/visualization.py": "d0b194f07b460039a3ce511e896d943285b4e5b99772a710e127cbf875bcb34e"
+  },
+  "data_sha256": null,
+  "environment": {
+    "accelerator": null,
+    "device": "cpu",
+    "numpy": "2.4.6",
+    "pillow": "11.3.0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "python": "3.11.9",
+    "system": "Windows-10-10.0.26200-SP0",
+    "threads": 1,
+    "torch": "2.5.1+cpu",
+    "torchvision": "0.20.1+cpu"
+  },
+  "metric": "maximum mean valid-image validation Dice",
+  "profile": {
+    "allow_test": false,
+    "budget": 5,
+    "dataset": "synthetic",
+    "methods": [
+      "PSO",
+      "GWO",
+      "ACO",
+      "ABC",
+      "FA",
+      "WOA",
+      "BA",
+      "CS",
+      "GA",
+      "DE",
+      "HS",
+      "RANDOM"
+    ],
+    "population": 4,
+    "promote": {
+      "batch": 2,
+      "epochs": 1,
+      "model": {
+        "architecture": "residual",
+        "base_channels": 4,
+        "depth": 3
+      },
+      "resolution": 16,
+      "train": 4,
+      "validation": 4
+    },
+    "promotion_seeds": [
+      311
+    ],
+    "proxy": {
+      "batch": 2,
+      "epochs": 1,
+      "model": {
+        "architecture": "residual",
+        "base_channels": 4,
+        "depth": 3
+      },
+      "resolution": 16,
+      "train": 4,
+      "validation": 4
+    },
+    "refit": {
+      "batch": 2,
+      "epochs": 1,
+      "model": {
+        "architecture": "residual",
+        "base_channels": 4,
+        "depth": 3
+      },
+      "resolution": 16,
+      "train": 4,
+      "validation": 4
+    },
+    "refit_seeds": [
+      501
+    ],
+    "search_seeds": [
+      42
+    ],
+    "variants": 1
+  },
+  "sha256": "9d95ce5bfc096c93dffccbeb1bc3a0ded218be403fd841e440d313d20cfe9f35",
+  "splits": {},
+  "threshold": 0.5
+}

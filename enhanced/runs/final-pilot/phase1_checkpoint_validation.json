@@ -1,0 +1,18 @@
+{
+  "baseline": {
+    "dice": 0.8299598038196564,
+    "flip_tta": false,
+    "images": 160,
+    "iou": 0.7280882239341736,
+    "pixel_accuracy": 0.8918511390686035,
+    "threshold": 0.5
+  },
+  "pso": {
+    "dice": 0.8814191043376922,
+    "flip_tta": false,
+    "images": 160,
+    "iou": 0.8034744977951049,
+    "pixel_accuracy": 0.9225009620189667,
+    "threshold": 0.5
+  }
+}

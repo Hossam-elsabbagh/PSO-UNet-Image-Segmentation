@@ -1,0 +1,7 @@
+{
+  "candidate_fits": 408,
+  "candidate_seconds": 148.19052949931938,
+  "inference_seconds": 0.16047699993941933,
+  "inference_images": 16,
+  "device": "cpu"
+}

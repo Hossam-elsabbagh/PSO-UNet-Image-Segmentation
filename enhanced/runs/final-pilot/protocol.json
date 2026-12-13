@@ -1,0 +1,40 @@
+{
+  "batch": 16,
+  "code": "65f25546d332e0f2b0925a0a4826766ce0cca2f650af324f8170d7a392acb1a4",
+  "device": "cpu",
+  "finalists": {
+    "ABC": {
+      "phase2_validation_dice": 0.6819399005517309,
+      "recipe": {
+        "dropout": 0.29753608992472724,
+        "learning_rate": 0.002129104165973779,
+        "weight_decay": 1.3340607449609383e-05
+      },
+      "track": "equal"
+    },
+    "BA": {
+      "phase2_validation_dice": 0.6896016643728968,
+      "recipe": {
+        "dropout": 0.0651737538144738,
+        "learning_rate": 0.003000000000000001,
+        "weight_decay": 4.533653695063933e-06
+      },
+      "track": "extended"
+    },
+    "FA": {
+      "phase2_validation_dice": 0.6753497305119289,
+      "recipe": {
+        "dropout": 0.18709563279414773,
+        "learning_rate": 0.0010425231801634868,
+        "weight_decay": 0.0008385019198494992
+      },
+      "track": "equal"
+    }
+  },
+  "profile": "pilot",
+  "sha256": "929d9ebcae7f64e1518f0283048c1df2403208c67a7e9437d54353c881454ebb",
+  "target_dice_gain_points": 10.0,
+  "test_used_for_selection": false,
+  "threads": 4,
+  "torch_version": "2.5.1+cpu"
+}

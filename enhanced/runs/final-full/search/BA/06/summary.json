@@ -1,0 +1,55 @@
+{
+  "best_epoch": 2,
+  "calibration": [
+    {
+      "dice": 0.8539384365081787,
+      "flip_tta": false,
+      "images": 160,
+      "iou": 0.7645698487758636,
+      "pixel_accuracy": 0.9127616226673126,
+      "threshold": 0.5
+    }
+  ],
+  "checkpoint_sha256": "533e4fbe4aacfa19d95f6081b4f4122167d0a90d97e14f7694d68eb8a11308fd",
+  "history": [
+    {
+      "dice": 0.8254308521747589,
+      "epoch": 1,
+      "flip_tta": false,
+      "images": 160,
+      "iou": 0.7247867465019227,
+      "pixel_accuracy": 0.894732528924942,
+      "threshold": 0.5,
+      "train_loss": 0.4551864266395569
+    },
+    {
+      "dice": 0.8539384365081787,
+      "epoch": 2,
+      "flip_tta": false,
+      "images": 160,
+      "iou": 0.7645698487758636,
+      "pixel_accuracy": 0.9127616226673126,
+      "threshold": 0.5,
+      "train_loss": 0.364465668797493
+    }
+  ],
+  "parameters": 12456209,
+  "spec": {
+    "architecture": "transfer",
+    "bce_weight": 0.5,
+    "dropout": 0.17067221843622793,
+    "epochs": 2,
+    "learning_rate": 0.0015953324705274634,
+    "seed": 501,
+    "size": 128,
+    "weight_decay": 2.7473846468673018e-06
+  },
+  "validation": {
+    "dice": 0.8539384365081787,
+    "flip_tta": false,
+    "images": 160,
+    "iou": 0.7645698487758636,
+    "pixel_accuracy": 0.9127616226673126,
+    "threshold": 0.5
+  }
+}

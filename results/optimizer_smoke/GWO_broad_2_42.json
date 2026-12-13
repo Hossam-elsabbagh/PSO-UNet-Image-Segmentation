@@ -1,0 +1,91 @@
+{
+  "protocol": {
+    "campaign": "78a2f003da0b2c0b69380efc70ed9c71b4f45fa70be5a732e53b8b13b81c515d",
+    "method": "GWO",
+    "stage": "broad",
+    "index": 2,
+    "settings": {
+      "schedule": 1.5,
+      "repair": "clip"
+    },
+    "population": 5,
+    "budget": 5,
+    "seed": 42,
+    "optimizer_seed": 30042
+  },
+  "result": {
+    "point": [
+      0.4409092016407731,
+      0.7295071724393564,
+      0.10732548719320867
+    ],
+    "score": 0.0625,
+    "queries": [
+      {
+        "point": [
+          0.4409092016407731,
+          0.7295071724393564,
+          0.10732548719320867
+        ],
+        "score": 0.0625,
+        "best": 0.0625
+      },
+      {
+        "point": [
+          0.1280003726569663,
+          0.18318743744911126,
+          0.7437741646338135
+        ],
+        "score": 0.0625,
+        "best": 0.0625
+      },
+      {
+        "point": [
+          0.059946159256326625,
+          0.42456524818479235,
+          0.6264841645326463
+        ],
+        "score": 0.0625,
+        "best": 0.0625
+      },
+      {
+        "point": [
+          0.5185814588382802,
+          0.8240645489264907,
+          0.6669767689764431
+        ],
+        "score": 0.0625,
+        "best": 0.0625
+      },
+      {
+        "point": [
+          0.39386924635354603,
+          0.9033495419362341,
+          0.08315650322494761
+        ],
+        "score": 0.0625,
+        "best": 0.0625
+      }
+    ],
+    "query_count": 5,
+    "unique_candidates": 5,
+    "actual_fits": 5,
+    "cache_hits": 0,
+    "candidate_seconds": 2.8943770001642406,
+    "finish_session_seconds": 2.913581300061196,
+    "stage": "broad",
+    "seed": 42,
+    "optimizer_seed": 30042,
+    "method": "GWO",
+    "settings": {
+      "schedule": 1.5,
+      "repair": "clip"
+    },
+    "population": 5,
+    "params": {
+      "learning_rate": 0.000447998286736792,
+      "dropout": 0.21885215173180692,
+      "weight_decay": 2.0988261258105037e-06
+    }
+  }
+}

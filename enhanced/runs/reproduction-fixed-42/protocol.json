@@ -1,0 +1,80 @@
+{
+  "sha256": "ea43838f25c1c9a943eeef6d86e2aa28a91a1fae50f8f0b1464c2992d058e068",
+  "recipe": "fixed",
+  "parameters": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.1
+  },
+  "config": {
+    "project": {
+      "name": "PSO-UNet-Image-Segmentation",
+      "phase": 1,
+      "seed": 42
+    },
+    "dataset": {
+      "name": "Oxford-IIIT Pet",
+      "root": "D:\\University\\Year 4\\NIC\\data\\raw",
+      "image_size": 128,
+      "validation_ratio": 0.2,
+      "batch_size": 16
+    },
+    "model": {
+      "name": "CompactUNet",
+      "input_channels": 3,
+      "output_channels": 1,
+      "encoder_channels": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "bottleneck_channels": 256,
+      "dropout": 0.1
+    },
+    "training": {
+      "epochs": 8,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "optimizer": "AdamW",
+      "bce_weight": 0.5,
+      "dice_weight": 0.5,
+      "prediction_threshold": 0.5,
+      "device": "auto"
+    },
+    "pso": {
+      "enabled": true,
+      "particles": 3,
+      "evaluation_rounds": 2,
+      "candidate_epochs": 2,
+      "inertia": 0.7,
+      "cognitive": 1.5,
+      "social": 1.5,
+      "learning_rate_bounds": [
+        0.0001,
+        0.003
+      ],
+      "dropout_bounds": [
+        0.0,
+        0.3
+      ],
+      "weight_decay_bounds": [
+        1e-06,
+        0.001
+      ]
+    }
+  },
+  "environment": {
+    "timestamp_utc": "2026-11-29T12:11:28.848051+00:00",
+    "python": "3.11.9",
+    "torch": "2.5.1+cpu",
+    "device": "cpu",
+    "seed": 42
+  },
+  "threads": 4,
+  "test_access": false,
+  "split_sha256": {
+    "train": "42fc17c05d7dd0783b7b6fcde894fc72606030877f5bc646bcd2cdafb76fbbda",
+    "validation": "3852bd7ebcc1cb1db1ff3dcce9429c7adc332a4030ce1b073c8519a2e2f4ff9e"
+  }
+}

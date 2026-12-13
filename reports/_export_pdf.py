@@ -1,7 +1,6 @@
 """Export the editable Markdown report to a styled, reviewable PDF.
 
-Run with the Codex primary runtime Python (which includes reportlab), or install
-reportlab in another Python environment. This script does not invent results.
+Run with the project Python environment after installing reportlab.
 """
 
 from __future__ import annotations
@@ -223,7 +222,8 @@ def diagrams() -> list:
     return output
 
 
-def parse_markdown(source: str) -> list:
+def parse_markdown(source: str, *, phase1_diagrams: bool = True,
+                   max_image_height: int = 360) -> list:
     lines = source.splitlines()
     story: list = []
     i = 0
@@ -238,7 +238,7 @@ def parse_markdown(source: str) -> list:
             continue
         if line.startswith("## "):
             heading = Paragraph(inline_markup(line[3:]), styles["h2"])
-            if line.startswith("## 7. "):
+            if phase1_diagrams and line.startswith("## 7. "):
                 section_diagrams = diagrams()
                 story.append(KeepTogether([heading, section_diagrams[0]]))
                 story.extend(section_diagrams[1:])
@@ -265,7 +265,7 @@ def parse_markdown(source: str) -> list:
                 raise FileNotFoundError(f"Report image is missing: {image_path}")
             illustration = ReportImage(str(image_path))
             scale = min(CONTENT_W / illustration.imageWidth,
-                        360 / illustration.imageHeight, 1.0)
+                        max_image_height / illustration.imageHeight, 1.0)
             illustration.drawWidth = illustration.imageWidth * scale
             illustration.drawHeight = illustration.imageHeight * scale
             story.append(KeepTogether([
@@ -274,7 +274,8 @@ def parse_markdown(source: str) -> list:
             ]))
             i += 1
             continue
-        if line.startswith("|") and i + 1 < len(lines) and lines[i + 1].lstrip().startswith("|---"):
+        if (line.startswith("|") and i + 1 < len(lines)
+                and re.match(r"\|\s*---", lines[i + 1].lstrip())):
             table_lines = []
             while i < len(lines) and lines[i].lstrip().startswith("|"):
                 table_lines.append([cell.strip() for cell in lines[i].strip().strip("|").split("|")])
@@ -309,7 +310,7 @@ def decorate(canvas, doc) -> None:
     canvas.line(MARGIN_X, PAGE_H - 31, PAGE_W - MARGIN_X, PAGE_H - 31)
     canvas.setFont(BODY_FONT, 7.4)
     canvas.setFillColor(MUTED)
-    canvas.drawString(MARGIN_X, PAGE_H - 25, "DSAI 403  |  Project 08  |  Phase 1 draft")
+    canvas.drawString(MARGIN_X, PAGE_H - 25, f"DSAI 403  |  Project 08  |  {doc.phase_label}")
     canvas.line(MARGIN_X, 33, PAGE_W - MARGIN_X, 33)
     canvas.drawString(MARGIN_X, 22, "Student review required  |  Results only from completed runs")
     canvas.drawRightString(PAGE_W - MARGIN_X, 22, str(doc.page))
@@ -317,10 +318,11 @@ def decorate(canvas, doc) -> None:
 
 
 class ReportDoc(BaseDocTemplate):
-    def __init__(self, output: Path) -> None:
+    def __init__(self, output: Path, phase_label: str = "Phase 1 draft") -> None:
+        self.phase_label = phase_label
         super().__init__(str(output), pagesize=A4, leftMargin=MARGIN_X,
                          rightMargin=MARGIN_X, topMargin=MARGIN_TOP,
-                         bottomMargin=MARGIN_BOTTOM, title="Phase 1 Technical Report",
+                         bottomMargin=MARGIN_BOTTOM, title=f"{phase_label} Technical Report",
                          author="DSAI 403 Project 08 — draft for student review")
         frame = Frame(MARGIN_X, MARGIN_BOTTOM, CONTENT_W,
                       PAGE_H - MARGIN_TOP - MARGIN_BOTTOM, id="normal",

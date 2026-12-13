@@ -1,0 +1,12 @@
+﻿Study and task,Accuracy,Dice,IoU
+Oxford-IIIT Pet,,,
+Parkhi et al. [21],—,—,65.00
+U-Net ensemble [28],—,—,94.80
+FPN ensemble [28],—,—,97.40
+Fused ensembles [28],—,—,98.68
+"FA, binary (this study)",98.67,97.84,96.35
+Biomedical images,,,
+"U-Net, PhC-U373 [22]",—,—,92.03
+"PSO, Figshare val. [23]",99.85,93.12,87.22
+"PSO-UNet, BraTS [24]",—,95.78,91.94
+"PSO-UNet, Figshare [24]",—,95.23,90.97

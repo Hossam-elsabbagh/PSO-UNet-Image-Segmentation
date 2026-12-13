@@ -1,0 +1,445 @@
+TY  - JOUR
+ID  - Pet01
+TI  - Random Search for Hyper-Parameter Optimization
+AU  - Bergstra, J.
+AU  - Bengio, Y.
+PY  - 2012
+JO  - Journal of Machine Learning Research
+UR  - https://jmlr.org/papers/v13/bergstra12a.html
+SP  - 281
+EP  - 305
+VL  - 13
+ER  - 
+
+TY  - CONF
+ID  - Pet02
+TI  - Accounting for Variance in Machine Learning Benchmarks
+AU  - Bouthillier, X.
+AU  - Delaunay, P.
+AU  - Bronzi, M.
+AU  - Trofimov, A.
+AU  - Nichyporuk, B.
+AU  - Szeto, J.
+AU  - Sepahvand, N. M.
+AU  - Raff, E.
+AU  - Madan, K.
+AU  - Voleti, V.
+AU  - Kahou, S. E.
+AU  - Michalski, V.
+AU  - Arbel, T.
+AU  - Pal, C.
+AU  - Varoquaux, G.
+AU  - Vincent, P.
+PY  - 2021
+T2  - Proceedings of Machine Learning and Systems
+UR  - https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html
+SP  - 747
+EP  - 769
+ER  - 
+
+TY  - JOUR
+ID  - Pet03
+TI  - On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation
+AU  - Cawley, G. C.
+AU  - Talbot, N. L. C.
+PY  - 2010
+JO  - Journal of Machine Learning Research
+UR  - https://jmlr.org/papers/v11/cawley10a.html
+SP  - 2079
+EP  - 2107
+VL  - 11
+ER  - 
+
+TY  - JOUR
+ID  - Pet04
+TI  - Statistical Comparisons of Classifiers over Multiple Data Sets
+AU  - Demšar, J.
+PY  - 2006
+JO  - Journal of Machine Learning Research
+UR  - https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf
+SP  - 1
+EP  - 30
+VL  - 7
+ER  - 
+
+TY  - CONF
+ID  - Pet05
+TI  - ImageNet: A Large-Scale Hierarchical Image Database
+AU  - Deng, J.
+AU  - Dong, W.
+AU  - Socher, R.
+AU  - Li, L.-J.
+AU  - Li, K.
+AU  - Fei-Fei, L.
+PY  - 2009
+T2  - IEEE Conference on Computer Vision and Pattern Recognition
+UR  - https://doi.org/10.1109/CVPR.2009.5206848
+DO  - 10.1109/CVPR.2009.5206848
+SP  - 248
+EP  - 255
+ER  - 
+
+TY  - CONF
+ID  - Pet06
+TI  - Real-Coded Genetic Algorithms and Interval-Schemata
+AU  - Eshelman, L. J.
+AU  - Schaffer, J. D.
+PY  - 1993
+T2  - Foundations of Genetic Algorithms
+UR  - https://www.sciencedirect.com/science/article/pii/B9780080948324500180
+DO  - 10.1016/B978-0-08-094832-4.50018-0
+SP  - 187
+EP  - 202
+ER  - 
+
+TY  - ELEC
+ID  - Pet07
+TI  - PSO-UNet Image Segmentation
+AU  - Elsabbagh, H. N.
+AU  - Salakawy, M. I.
+AU  - Morsi, A. A.
+PY  - 2026
+T2  - GitHub
+UR  - https://github.com/Hossam-elsabbagh/PSO-UNet-Image-Segmentation
+Y2  - 2026/12/13
+ER  - 
+
+TY  - JOUR
+ID  - Pet08
+TI  - A New Heuristic Optimization Algorithm: Harmony Search
+AU  - Geem, Z. W.
+AU  - Kim, J. H.
+AU  - Loganathan, G. V.
+PY  - 2001
+JO  - Simulation
+UR  - https://doi.org/10.1177/003754970107600201
+DO  - 10.1177/003754970107600201
+SP  - 60
+EP  - 68
+VL  - 76
+IS  - 2
+ER  - 
+
+TY  - CONF
+ID  - Pet09
+TI  - Deep Residual Learning for Image Recognition
+AU  - He, K.
+AU  - Zhang, X.
+AU  - Ren, S.
+AU  - Sun, J.
+PY  - 2016
+T2  - IEEE Conference on Computer Vision and Pattern Recognition
+UR  - https://arxiv.org/abs/1512.03385
+DO  - 10.1109/CVPR.2016.90
+SP  - 770
+EP  - 778
+ER  - 
+
+TY  - BOOK
+ID  - Pet10
+TI  - Adaptation in Natural and Artificial Systems
+AU  - Holland, J. H.
+PY  - 1992
+PB  - MIT Press
+UR  - https://doi.org/10.7551/mitpress/1090.001.0001
+DO  - 10.7551/mitpress/1090.001.0001
+ER  - 
+
+TY  - CONF
+ID  - Pet11
+TI  - Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift
+AU  - Ioffe, S.
+AU  - Szegedy, C.
+PY  - 2015
+T2  - International Conference on Machine Learning, PMLR 37
+UR  - https://proceedings.mlr.press/v37/ioffe15.html
+SP  - 448
+EP  - 456
+ER  - 
+
+TY  - JOUR
+ID  - Pet12
+TI  - nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation
+AU  - Isensee, F.
+AU  - Jaeger, P. F.
+AU  - Kohl, S. A. A.
+AU  - Petersen, J.
+AU  - Maier-Hein, K. H.
+PY  - 2021
+JO  - Nature Methods
+UR  - https://doi.org/10.1038/s41592-020-01008-z
+DO  - 10.1038/s41592-020-01008-z
+SP  - 203
+EP  - 211
+VL  - 18
+ER  - 
+
+TY  - JOUR
+ID  - Pet13
+TI  - A Powerful and Efficient Algorithm for Numerical Function Optimization: Artificial Bee Colony (ABC) Algorithm
+AU  - Karaboga, D.
+AU  - Basturk, B.
+PY  - 2007
+JO  - Journal of Global Optimization
+UR  - https://doi.org/10.1007/s10898-007-9149-x
+DO  - 10.1007/s10898-007-9149-x
+SP  - 459
+EP  - 471
+VL  - 39
+ER  - 
+
+TY  - CONF
+ID  - Pet14
+TI  - Particle Swarm Optimization
+AU  - Kennedy, J.
+AU  - Eberhart, R.
+PY  - 1995
+T2  - IEEE International Conference on Neural Networks
+UR  - https://doi.org/10.1109/ICNN.1995.488968
+DO  - 10.1109/ICNN.1995.488968
+SP  - 1942
+EP  - 1948
+ER  - 
+
+TY  - JOUR
+ID  - Pet15
+TI  - Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization
+AU  - Li, L.
+AU  - Jamieson, K.
+AU  - DeSalvo, G.
+AU  - Rostamizadeh, A.
+AU  - Talwalkar, A.
+PY  - 2018
+JO  - Journal of Machine Learning Research
+UR  - https://www.jmlr.org/papers/v18/16-558.html
+SP  - 1
+EP  - 52
+VL  - 18
+IS  - 185
+ER  - 
+
+TY  - CONF
+ID  - Pet16
+TI  - Focal Loss for Dense Object Detection
+AU  - Lin, T.-Y.
+AU  - Goyal, P.
+AU  - Girshick, R.
+AU  - He, K.
+AU  - Dollár, P.
+PY  - 2017
+T2  - IEEE International Conference on Computer Vision
+UR  - https://arxiv.org/abs/1708.02002
+SP  - 2980
+EP  - 2988
+ER  - 
+
+TY  - CONF
+ID  - Pet17
+TI  - SGDR: Stochastic Gradient Descent with Warm Restarts
+AU  - Loshchilov, I.
+AU  - Hutter, F.
+PY  - 2017
+T2  - International Conference on Learning Representations
+UR  - https://arxiv.org/abs/1608.03983
+ER  - 
+
+TY  - CONF
+ID  - Pet18
+TI  - Decoupled Weight Decay Regularization
+AU  - Loshchilov, I.
+AU  - Hutter, F.
+PY  - 2019
+T2  - International Conference on Learning Representations
+UR  - https://arxiv.org/abs/1711.05101
+ER  - 
+
+TY  - JOUR
+ID  - Pet19
+TI  - Grey Wolf Optimizer
+AU  - Mirjalili, S.
+AU  - Mirjalili, S. M.
+AU  - Lewis, A.
+PY  - 2014
+JO  - Advances in Engineering Software
+UR  - https://doi.org/10.1016/j.advengsoft.2013.12.007
+DO  - 10.1016/j.advengsoft.2013.12.007
+SP  - 46
+EP  - 61
+VL  - 69
+ER  - 
+
+TY  - JOUR
+ID  - Pet20
+TI  - The Whale Optimization Algorithm
+AU  - Mirjalili, S.
+AU  - Lewis, A.
+PY  - 2016
+JO  - Advances in Engineering Software
+UR  - https://doi.org/10.1016/j.advengsoft.2016.01.008
+DO  - 10.1016/j.advengsoft.2016.01.008
+SP  - 51
+EP  - 67
+VL  - 95
+ER  - 
+
+TY  - CONF
+ID  - Pet21
+TI  - Cats and Dogs
+AU  - Parkhi, O. M.
+AU  - Vedaldi, A.
+AU  - Zisserman, A.
+AU  - Jawahar, C. V.
+PY  - 2012
+T2  - IEEE Conference on Computer Vision and Pattern Recognition
+UR  - https://www.robots.ox.ac.uk/~vgg/publications/2012/parkhi12a/parkhi12a.pdf
+DO  - 10.1109/CVPR.2012.6248092
+SP  - 3498
+EP  - 3505
+ER  - 
+
+TY  - CONF
+ID  - Pet22
+TI  - U-Net: Convolutional Networks for Biomedical Image Segmentation
+AU  - Ronneberger, O.
+AU  - Fischer, P.
+AU  - Brox, T.
+PY  - 2015
+T2  - Medical Image Computing and Computer-Assisted Intervention, LNCS 9351
+UR  - https://arxiv.org/pdf/1505.04597
+DO  - 10.1007/978-3-319-24574-4_28
+SP  - 234
+EP  - 241
+ER  - 
+
+TY  - CONF
+ID  - Pet23
+TI  - Automatic Brain Tumor Segmentation Using Convolutional Neural Networks: U-Net Framework with PSO-Tuned Hyperparameters
+AU  - Saifullah, S.
+AU  - Dreżewski, R.
+PY  - 2024
+T2  - Parallel Problem Solving from Nature, PPSN XVIII
+UR  - https://doi.org/10.1007/978-3-031-70071-2_21
+DO  - 10.1007/978-3-031-70071-2_21
+SP  - 333
+EP  - 351
+ER  - 
+
+TY  - CONF
+ID  - Pet24
+TI  - PSO-UNet: Particle Swarm-Optimized U-Net Framework for Precise Multimodal Brain Tumor Segmentation
+AU  - Saifullah, S.
+AU  - Dreżewski, R.
+PY  - 2025
+T2  - Genetic and Evolutionary Computation Conference Companion
+UR  - https://arxiv.org/pdf/2503.19152
+DO  - 10.1145/3712255.3726561
+SP  - 323
+EP  - 326
+ER  - 
+
+TY  - CONF
+ID  - Pet25
+TI  - A Modified Particle Swarm Optimizer
+AU  - Shi, Y.
+AU  - Eberhart, R.
+PY  - 1998
+T2  - IEEE International Conference on Evolutionary Computation
+UR  - https://doi.org/10.1109/ICEC.1998.699146
+DO  - 10.1109/ICEC.1998.699146
+SP  - 69
+EP  - 73
+ER  - 
+
+TY  - JOUR
+ID  - Pet26
+TI  - Ant Colony Optimization for Continuous Domains
+AU  - Socha, K.
+AU  - Dorigo, M.
+PY  - 2008
+JO  - European Journal of Operational Research
+UR  - https://doi.org/10.1016/j.ejor.2006.06.046
+DO  - 10.1016/j.ejor.2006.06.046
+SP  - 1155
+EP  - 1173
+VL  - 185
+IS  - 3
+ER  - 
+
+TY  - JOUR
+ID  - Pet27
+TI  - Differential Evolution – A Simple and Efficient Heuristic for Global Optimization over Continuous Spaces
+AU  - Storn, R.
+AU  - Price, K.
+PY  - 1997
+JO  - Journal of Global Optimization
+UR  - https://doi.org/10.1023/A:1008202821328
+DO  - 10.1023/A:1008202821328
+SP  - 341
+EP  - 359
+VL  - 11
+ER  - 
+
+TY  - JOUR
+ID  - Pet28
+TI  - Fusion of Ensembled UNET and Ensembled FPN for Semantic Segmentation
+AU  - Sundarrajan, K.
+AU  - Rajendran, B. K.
+AU  - Balasubramanian, D.
+PY  - 2023
+JO  - Traitement du Signal
+UR  - https://www.iieta.org/journals/ts/paper/10.18280/ts.400129
+DO  - 10.18280/ts.400129
+SP  - 297
+EP  - 307
+VL  - 40
+IS  - 1
+ER  - 
+
+TY  - CONF
+ID  - Pet29
+TI  - Group Normalization
+AU  - Wu, Y.
+AU  - He, K.
+PY  - 2018
+T2  - European Conference on Computer Vision
+UR  - https://arxiv.org/abs/1803.08494
+SP  - 3
+EP  - 19
+ER  - 
+
+TY  - CONF
+ID  - Pet30
+TI  - Firefly Algorithms for Multimodal Optimization
+AU  - Yang, X.-S.
+PY  - 2009
+T2  - Stochastic Algorithms: Foundations and Applications, LNCS 5792
+UR  - https://doi.org/10.1007/978-3-642-04944-6_14
+DO  - 10.1007/978-3-642-04944-6_14
+SP  - 169
+EP  - 178
+ER  - 
+
+TY  - CONF
+ID  - Pet31
+TI  - A New Metaheuristic Bat-Inspired Algorithm
+AU  - Yang, X.-S.
+PY  - 2010
+T2  - Nature Inspired Cooperative Strategies for Optimization, Studies in Computational Intelligence 284
+UR  - https://arxiv.org/abs/1004.4170
+DO  - 10.1007/978-3-642-12538-6_6
+SP  - 65
+EP  - 74
+ER  - 
+
+TY  - CONF
+ID  - Pet32
+TI  - Cuckoo Search via Lévy Flights
+AU  - Yang, X.-S.
+AU  - Deb, S.
+PY  - 2009
+T2  - World Congress on Nature and Biologically Inspired Computing
+UR  - https://arxiv.org/abs/1003.1594
+DO  - 10.1109/NABIC.2009.5393690
+SP  - 210
+EP  - 214
+ER  - 

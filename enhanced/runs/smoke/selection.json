@@ -1,0 +1,72 @@
+{
+  "configurations": {
+    "ABC": {
+      "dropout": 0.21943921987602616,
+      "learning_rate": 0.002098302729986613,
+      "weight_decay": 0.001963313259033226
+    },
+    "ACO": {
+      "dropout": 0.21943921987602616,
+      "learning_rate": 0.002098302729986613,
+      "weight_decay": 0.001963313259033226
+    },
+    "BA": {
+      "dropout": 0.21943921987602616,
+      "learning_rate": 0.002098302729986613,
+      "weight_decay": 0.001963313259033226
+    },
+    "CS": {
+      "dropout": 0.21943921987602616,
+      "learning_rate": 0.002098302729986613,
+      "weight_decay": 0.001963313259033226
+    },
+    "DE": {
+      "dropout": 0.21943921987602616,
+      "learning_rate": 0.002098302729986613,
+      "weight_decay": 0.001963313259033226
+    },
+    "FA": {
+      "dropout": 0.21943921987602616,
+      "learning_rate": 0.002098302729986613,
+      "weight_decay": 0.001963313259033226
+    },
+    "FIXED": {
+      "dropout": 0.1,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001
+    },
+    "GA": {
+      "dropout": 0.21943921987602616,
+      "learning_rate": 0.002098302729986613,
+      "weight_decay": 0.001963313259033226
+    },
+    "GWO": {
+      "dropout": 0.21943921987602616,
+      "learning_rate": 0.002098302729986613,
+      "weight_decay": 0.001963313259033226
+    },
+    "HS": {
+      "dropout": 0.21943921987602616,
+      "learning_rate": 0.002098302729986613,
+      "weight_decay": 0.001963313259033226
+    },
+    "PSO": {
+      "dropout": 0.21943921987602616,
+      "learning_rate": 0.002098302729986613,
+      "weight_decay": 0.001963313259033226
+    },
+    "RANDOM": {
+      "dropout": 0.21943921987602616,
+      "learning_rate": 0.002098302729986613,
+      "weight_decay": 0.001963313259033226
+    },
+    "WOA": {
+      "dropout": 0.21943921987602616,
+      "learning_rate": 0.002098302729986613,
+      "weight_decay": 0.001963313259033226
+    }
+  },
+  "frozen_before_refits": true,
+  "protocol": "95a6c6fc4dd20ccd44243e3196445e77c0f9f1367827c7a44a80f1ebd1f94c81",
+  "test_access": false
+}

@@ -1,0 +1,3 @@
+﻿model,accuracy_pct,dice_pct,iou_pct,scope
+baseline,87.985285,80.843517,70.708459,"Binary masked test, one seed"
+pso,90.88783,85.465885,77.332822,"Binary masked test, one seed"

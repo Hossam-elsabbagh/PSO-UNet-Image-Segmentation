@@ -1,0 +1,72 @@
+{
+  "configurations": {
+    "ABC": {
+      "dropout": 0.38532975186976803,
+      "learning_rate": 0.006883337707096955,
+      "weight_decay": 0.0035186801607812097
+    },
+    "ACO": {
+      "dropout": 0.13752287221547538,
+      "learning_rate": 0.003754448527991684,
+      "weight_decay": 1.363798882968826e-05
+    },
+    "BA": {
+      "dropout": 0.16297304413494512,
+      "learning_rate": 0.004111199855221124,
+      "weight_decay": 3.104793051639476e-05
+    },
+    "CS": {
+      "dropout": 0.38532975186976803,
+      "learning_rate": 0.006883337707096955,
+      "weight_decay": 0.0035186801607812097
+    },
+    "DE": {
+      "dropout": 0.38532975186976803,
+      "learning_rate": 0.006883337707096955,
+      "weight_decay": 0.0035186801607812097
+    },
+    "FA": {
+      "dropout": 0.13852847233378646,
+      "learning_rate": 0.005588400563665601,
+      "weight_decay": 6.5278478144844965e-06
+    },
+    "FIXED": {
+      "dropout": 0.1,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001
+    },
+    "GA": {
+      "dropout": 0.3453551055797478,
+      "learning_rate": 0.006883337707096955,
+      "weight_decay": 0.01
+    },
+    "GWO": {
+      "dropout": 0.13752287221547538,
+      "learning_rate": 0.003754448527991684,
+      "weight_decay": 1.363798882968826e-05
+    },
+    "HS": {
+      "dropout": 0.13752287221547538,
+      "learning_rate": 0.003754448527991684,
+      "weight_decay": 1.363798882968826e-05
+    },
+    "PSO": {
+      "dropout": 0.38532975186976803,
+      "learning_rate": 0.006883337707096955,
+      "weight_decay": 0.0035186801607812097
+    },
+    "RANDOM": {
+      "dropout": 0.38532975186976803,
+      "learning_rate": 0.006883337707096955,
+      "weight_decay": 0.0035186801607812097
+    },
+    "WOA": {
+      "dropout": 0.38532975186976803,
+      "learning_rate": 0.006883337707096955,
+      "weight_decay": 0.0035186801607812097
+    }
+  },
+  "frozen_before_refits": true,
+  "protocol": "8396131185a0609de32582bb09b12cbb338ae94f39b71938482a17dc8728a7b3",
+  "test_access": false
+}

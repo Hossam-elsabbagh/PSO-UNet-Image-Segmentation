@@ -1,0 +1,23 @@
+{
+  "objectives": [
+    "shifted_sphere",
+    "rastrigin"
+  ],
+  "selection_seeds": [
+    42,
+    137,
+    271
+  ],
+  "check_seeds": [
+    619,
+    823,
+    991
+  ],
+  "population": 6,
+  "budget": 60,
+  "numpy": "2.4.6",
+  "historical_protocol_sha256": "607e13a16e0d95cc420e4cd7c028d925d605f77a9ac841747a0ab28508e4e431",
+  "optimizer_source_sha256": "7ff1417e67e0bc864671ac5f143e725831cb4e7a85225c721027580eb6223d2b",
+  "enhanced_optimizer_sha256": "b05df43e5e9916745d65ecb04b74ab401aa2c9a7fe21d4f914251530559ba157",
+  "selection_rule": "minimize sum of per-objective mean regret ratios to own default"
+}

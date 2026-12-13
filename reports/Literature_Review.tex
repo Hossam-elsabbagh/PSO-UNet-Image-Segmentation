@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=21mm]{geometry}
+\usepackage{amsmath,booktabs,tabularx,xcolor,microtype}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\definecolor{heading}{HTML}{122B44}
+% Add your team names and IDs here before submission.
+\newcommand{\teamnames}{}
+\begin{document}
+{\LARGE\bfseries\color{heading} Literature Review\\[3pt]
+Nature-Inspired Hyperparameter Optimization\\
+for U-Net Segmentation\par}
+\vspace{4pt}
+{\small DSAI 403 Nature-Inspired Computation \enspace|\enspace Project 08\par}
+\teamnames
+\vspace{4pt}\hrule\vspace{4pt}
+
+\begin{abstract}
+This narrative review examines U-Net segmentation, PSO-based hyperparameter
+selection and the controls needed to judge optimizer performance. It combines
+foundational papers, two directly related PSO--U-Net studies, and work on random
+search, resource allocation and selection bias. The synthesis motivates a
+matched-budget comparison on Oxford-IIIT Pet, where the main outcome is
+foreground Dice and candidate evaluation cost is recorded separately from
+final model training.
+\end{abstract}
+
+\section{Scope and research question}
+The question is whether an adaptive search procedure finds a better U-Net
+training recipe than a fixed configuration or uniform random search when
+the methods receive comparable resources. The review prioritizes original
+papers that introduce the architecture or optimization procedure and empirical
+work that applies it to segmentation. The studies use different datasets,
+tasks, training budgets and evaluation protocols, which limits direct numerical
+comparison. The discussion focuses on the experimental choices that transfer
+to binary pet segmentation.
+
+\section{U-Net, preprocessing and foreground overlap}
+Ronneberger, Fischer and Brox introduced U-Net for biomedical segmentation
+\cite{unet}. The contracting path captures context while the expanding path
+and its lateral connections recover spatial detail. The original experiments
+used microscopy images and strong training augmentation. A compact U-Net
+retains the encoder--decoder structure and skip connections, which makes it
+a practical starting point for a pet dataset and a study with many model fits.
+
+Parkhi et al.\ introduced Oxford-IIIT Pet alongside their work on fine-grained
+breed recognition \cite{pets}. The dataset covers 37 cat and dog breeds.
+Its trimap annotations support a binary pet-versus-background task with
+uncertain boundary pixels excluded. This choice reduces ambiguity in the
+target and places the emphasis on valid-pixel foreground overlap. It also
+limits what an overlap score says about fine contours such as fur, ears and
+tails. A qualitative panel and false-positive and false-negative counts
+can reveal errors that average image-level Dice conceals.
+
+Isensee et al.\ showed how nnU-Net adapts preprocessing, network configuration,
+training and postprocessing to biomedical datasets \cite{nnunet}. Its breadth
+illustrates the influence of pipeline design on segmentation quality.
+An optimizer comparison can isolate the search procedure by holding the
+dataset split, resolution, loss, threshold, augmentation and architecture
+constant within each evaluation stage. The effect of changing those
+components remains a separate experimental question.
+
+\clearpage
+\section{Nature-inspired search and the U-Net precedent}
+PSO uses a population of candidate positions \cite{pso}. A particle updates
+its velocity using its past best location and information from neighboring
+particles. This mechanism can reuse information from earlier evaluations in
+a continuous space, including a space where learning rate and weight decay
+span several orders of magnitude. A finite swarm may cluster near the same
+point early, so evaluation traces, unique evaluation counts and repeated runs
+help characterize how much exploration occurred.
+
+Continuous Ant Colony Optimization samples from a ranked archive by means of
+Gaussian kernels \cite{aco}. Artificial Bee Colony uses source perturbation,
+fitness-weighted allocation and replacement of abandoned sources \cite{abc}.
+Bat Algorithm combines frequency-driven moves with local walks and
+loudness-based acceptance \cite{ba}. Differential Evolution makes proposals
+from differences among real-valued vectors, then applies crossover and
+selection \cite{de}. These approaches give different ways of balancing
+exploration with refinement. Their original demonstrations establish the update
+rules. Transfer to a noisy, compute-limited neural training objective depends
+on the search bounds, population choices and fidelity of each candidate fit.
+
+Saifullah and Dre\.zewski used PSO to tune U-Net learning rates and dropout
+rates for brain tumor segmentation in their 2024 study \cite{saifullah2024}.
+Their 2025 PSO-UNet paper includes filter count, kernel size and learning rate
+in the search space and reports results on BraTS 2021 and Figshare \cite{saifullah2025}.
+These studies show how a swarm can wrap around training and validation in a
+segmentation pipeline. The first study directly motivates the learning rate
+and dropout choices for this project. The second illustrates how tuning
+architecture simultaneously changes model capacity and computational cost.
+Their MRI findings address different inputs and segmentation targets from
+RGB pet photographs. The Oxford-IIIT Pet comparison can test the approach
+under its own candidate and refit budgets.
+
+\section{Baselines, fidelity and model-selection bias}
+Bergstra and Bengio found random search effective in neural hyperparameter
+optimization, particularly when validation performance depends heavily on
+only a few dimensions \cite{random}. A fair random reference samples the
+same domain, receives the same query count and uses the same refit rules.
+A fixed configuration captures the performance available without a search
+and puts the extra training cost in context. These references answer
+different questions about the value of tuning and adaptive proposals.
+
+Hyperband allocates low initial resources to many candidates and promotes
+promising ones \cite{hyperband}. This supports the general design of
+screening candidates with inexpensive fits. A short low-resolution fit can
+favor fast early learning, and a ranking at that fidelity may shift when
+the refit has more images, epochs and pixels. The proxy and refit pools
+should be documented, and their scores interpreted at the corresponding
+fidelity. Matching the number of queries constrains access to validation
+feedback. Counts of actual fits and elapsed times also matter when
+duplicate points can reuse cached fitness.
+
+Cawley and Talbot show that model selection itself can overfit a noisy estimate
+of generalization \cite{selection}. Repeatedly comparing configurations
+against a small validation pool makes this concern especially relevant.
+Using disjoint development validation pools for proxy search and refit
+checkpointing, freezing the configurations before test evaluation, and
+reporting seed sensitivity address different parts of the problem.
+An independent test set is needed to judge performance on data that have
+had no influence through prior inspections. A three-seed comparison gives
+some indication of variability, with limited precision when differences
+are small.
+
+\clearpage
+\section{Comparison of the literature}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.29\linewidth}*{2}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Work & Main contribution & Relevance to this project \\
+\midrule
+Ronneberger et al.\ \cite{unet} and Parkhi et al.\ \cite{pets}
+ & Encoder--decoder segmentation with skip connections, and an annotated pet-image benchmark.
+ & Support the model and task design. Pet trimaps determine the valid-pixel metric policy. \\
+Isensee et al.\ \cite{nnunet}
+ & Dataset-adaptive configuration of a segmentation pipeline.
+ & Motivates holding pipeline decisions fixed within a comparison. \\
+Saifullah and Dre\.zewski \cite{saifullah2024,saifullah2025}
+ & PSO-based tuning of U-Net for MRI segmentation using different hyperparameter spaces.
+ & Establish the method precedent. Pet segmentation requires its own comparison. \\
+Bergstra and Bengio \cite{random}
+ & Evaluation of random versus grid or manual search.
+ & Motivates a strong budget-matched reference. \\
+Li et al.\ \cite{hyperband}
+ & Resource allocation across configurations at multiple budgets.
+ & Shows the appeal of low-cost screening and motivates examining transfer to refits. \\
+Cawley and Talbot \cite{selection}
+ & Variance, overfitting and bias in model selection.
+ & Supports independent assessment and uncertainty reporting. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Research gap and implications}
+The works reviewed here establish U-Net, nature-inspired proposal rules, and
+PSO applications to medical segmentation. They leave open how several
+optimizers compare when they search the same learning rate, dropout and
+weight decay domain for a CPU-constrained Compact U-Net on Oxford-IIIT Pet.
+That comparison should specify fixed and random controls, report proxy and
+final refit outcomes, and account for computation and seed variability.
+A gain in average Dice is most informative alongside the size of that gain,
+its uncertainty and the distribution of paired image errors.
+
+The resulting experiment can test whether an optimizer improves validation
+selection within the stated budget and whether the resulting configuration
+improves valid foreground overlap after refitting. Archived test data that
+were previously examined can support a reassessment. Evidence on fresh
+images and additional training seeds would strengthen broader claims about
+which search method to prefer.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\bibitem{unet}
+O. Ronneberger, P. Fischer and T. Brox.
+\emph{U-Net: Convolutional Networks for Biomedical Image Segmentation}.
+MICCAI, pp. 234--241, 2015.
+\href{https://arxiv.org/abs/1505.04597}{Paper}.
+
+\bibitem{pets}
+O. M. Parkhi, A. Vedaldi, A. Zisserman and C. V. Jawahar.
+\emph{Cats and Dogs}. CVPR, 2012.
+\href{https://www.robots.ox.ac.uk/~vgg/publications/2012/parkhi12a/}{Paper and dataset}.
+
+\bibitem{nnunet}
+F. Isensee, P. F. Jaeger, S. A. A. Kohl, J. Petersen and K. H. Maier-Hein.
+\emph{nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation}.
+Nature Methods, 18, pp. 203--211, 2021.
+\href{https://doi.org/10.1038/s41592-020-01008-z}{DOI}.
+
+\bibitem{pso}
+J. Kennedy and R. Eberhart. \emph{Particle swarm optimization}.
+ICNN, pp. 1942--1948, 1995.
+\href{https://doi.org/10.1109/ICNN.1995.488968}{DOI}.
+
+\bibitem{aco}
+K. Socha and M. Dorigo. \emph{Ant colony optimization for continuous domains}.
+European Journal of Operational Research, 185(3), pp. 1155--1173, 2008.
+\href{https://doi.org/10.1016/j.ejor.2006.06.046}{DOI}.
+
+\bibitem{abc}
+D. Karaboga and B. Basturk.
+\emph{A powerful and efficient algorithm for numerical function optimization: artificial bee colony (ABC) algorithm}.
+Journal of Global Optimization, 39, pp. 459--471, 2007.
+\href{https://doi.org/10.1007/s10898-007-9149-x}{DOI}.
+
+\bibitem{ba}
+X.-S. Yang. \emph{A New Metaheuristic Bat-Inspired Algorithm}.
+Nature Inspired Cooperative Strategies for Optimization, 2010.
+\href{https://arxiv.org/abs/1004.4170}{Paper}.
+
+\bibitem{de}
+R. Storn and K. Price.
+\emph{Differential Evolution: A Simple and Efficient Heuristic for Global Optimization over Continuous Spaces}.
+Journal of Global Optimization, 11, pp. 341--359, 1997.
+\href{https://doi.org/10.1023/A:1008202821328}{DOI}.
+
+\bibitem{saifullah2024}
+S. Saifullah and R. Dre\.zewski.
+\emph{Automatic Brain Tumor Segmentation Using Convolutional Neural Networks: U-Net Framework with PSO-Tuned Hyperparameters}.
+PPSN XVIII, pp. 333--351, 2024.
+\href{https://doi.org/10.1007/978-3-031-70071-2_21}{DOI}.
+
+\bibitem{saifullah2025}
+S. Saifullah and R. Dre\.zewski.
+\emph{PSO-UNet: Particle Swarm-Optimized U-Net Framework for Precise Multimodal Brain Tumor Segmentation}.
+GECCO Companion, 2025.
+\href{https://arxiv.org/abs/2503.19152}{Paper}.
+
+\bibitem{random}
+J. Bergstra and Y. Bengio.
+\emph{Random Search for Hyper-Parameter Optimization}.
+JMLR, 13, pp. 281--305, 2012.
+\href{https://jmlr.org/papers/v13/bergstra12a.html}{Paper}.
+
+\bibitem{hyperband}
+L. Li, K. Jamieson, G. DeSalvo, A. Rostamizadeh and A. Talwalkar.
+\emph{Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization}.
+JMLR, 18(185), pp. 1--52, 2018.
+\href{https://www.jmlr.org/papers/v18/16-558.html}{Paper}.
+
+\bibitem{selection}
+G. C. Cawley and N. L. C. Talbot.
+\emph{On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation}.
+JMLR, 11, pp. 2079--2107, 2010.
+\href{https://jmlr.org/papers/v11/cawley10a.html}{Paper}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+{
+  "model_sha256": "613d5abcc4e76f9a97a6023f53d0f429c4a6b0e66fd8b51f0c24049121cbd29b",
+  "prediction_sha256": "dabd8e4e61573e8ca9519911149b7d270697900c85c04765fcd471505885cc17",
+  "dice": 0.6711793567931857,
+  "iou": 0.5252907699747502,
+  "seconds": 25.03920650004875,
+  "images": 3669,
+  "path": "predictions/GWO_equal_503.npz"
+}

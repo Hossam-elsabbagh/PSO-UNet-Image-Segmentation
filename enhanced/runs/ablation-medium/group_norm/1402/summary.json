@@ -1,0 +1,23 @@
+{
+  "checkpoint_sha256": "28d6322b1c3bedddcd58acc4262122e62e3248b83e667107c658f448bc362836",
+  "epoch": 3,
+  "epoch_seconds": 19.085973700042814,
+  "history_sha256": "129ad5b866de3ba9bbb94f8f8dc61675e57d4618824af2e3fc54cc764845b07d",
+  "learning_rate": 0.001,
+  "model_parameters": 491873,
+  "peak_gpu_bytes": null,
+  "seed": 1402,
+  "train_objective_loss": 0.49971872319777805,
+  "training_seconds": 73.27634519990534,
+  "val_boundary_f1": 0.0,
+  "val_boundary_precision": 0.0,
+  "val_boundary_recall": 0.0,
+  "val_boundary_valid_images": 4,
+  "val_dice": 0.707761376275363,
+  "val_iou": 0.5626913780943837,
+  "val_loss": 0.4826531670987606,
+  "val_objective_loss": 0.4826531670987606,
+  "val_precision": 0.7247136354405191,
+  "val_recall": 0.7547552857507895,
+  "val_valid_images": 128
+}

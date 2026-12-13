@@ -1,0 +1,73 @@
+{
+  "ablations": {
+    "ablation-fidelity": {
+      "arms": 6,
+      "protocol": "ff7872f875c93c7a23769ae0d6ed43f1849bf048f3ed1e2a07d8f5b6e8bfa517",
+      "refits": 18
+    },
+    "ablation-medium": {
+      "arms": 3,
+      "protocol": "621685b5812d23ad885172ebb42d7e333217535064a9c4dfe00a3f900f3c23ed",
+      "refits": 9
+    },
+    "ablation-pilot": {
+      "arms": 6,
+      "protocol": "d71527e3b272175da527abe1cc496a60858bfe3d5195c765b20ca0341060a9a5",
+      "refits": 18
+    }
+  },
+  "cpu_screening": {
+    "actual_fits": 426,
+    "leaderboard_rows": 13,
+    "official_test_access": false,
+    "protocol": "8396131185a0609de32582bb09b12cbb338ae94f39b71938482a17dc8728a7b3",
+    "query_count": 432,
+    "refit_checkpoints": 39,
+    "scored_checkpoint_image_pairs": 2496
+  },
+  "historical_archive": {
+    "git_head": "377ef5aa6380bce817e17c8f6244bbef7ec72c08",
+    "historical_files_hashed": 1375,
+    "zip_members_checked": 1218
+  },
+  "historical_validation_replay": {
+    "replayed_validation": [
+      {
+        "batches": 46,
+        "best_epoch": 7,
+        "checkpoint_sha256": "4cdee1869abb8e40bd3f9e1af526672974be9289c1ef28a4f01b709c9b6aeaf3",
+        "dice": 0.8017228846244432,
+        "iou": 0.6946407035613399,
+        "loss": 0.27882054642490717,
+        "recipe": "fixed",
+        "skipped_batches": 0,
+        "valid_images": 736
+      },
+      {
+        "batches": 46,
+        "best_epoch": 8,
+        "checkpoint_sha256": "ccf15ec89e92050c9b7579c60e24a3926a5ad1a66ea80412c4a148cfb3975dbc",
+        "dice": 0.8515598189703413,
+        "iou": 0.7667070670181737,
+        "loss": 0.2159940982642381,
+        "recipe": "pso",
+        "skipped_batches": 0,
+        "valid_images": 736
+      }
+    ],
+    "test_access": false
+  },
+  "report_sha256": {
+    "FINAL_TECHNICAL_REPORT.docx": "7da998b0691e3c1c77895b9f96944666861b23934ed4e6398a80bea15486c063",
+    "FINAL_TECHNICAL_REPORT.pdf": "c41c8e44a8e7192e8ad3657a825e06718da354020dd13dbf39afecfd7b992ecd",
+    "LITERATURE_REVIEW.pdf": "06e506850397c0d329ae5e83188be166ba03464828ee115c49a28870539227f7"
+  },
+  "synthetic": {
+    "actual_fits": 58,
+    "leaderboard_rows": 13,
+    "official_test_access": false,
+    "protocol": "9d95ce5bfc096c93dffccbeb1bc3a0ded218be403fd841e440d313d20cfe9f35",
+    "query_count": 60,
+    "refit_checkpoints": 13
+  }
+}

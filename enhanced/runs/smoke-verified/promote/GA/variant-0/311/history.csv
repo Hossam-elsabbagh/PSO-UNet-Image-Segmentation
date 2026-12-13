@@ -1,0 +1,2 @@
+epoch,train_loss,train_dice,train_iou,val_loss,val_dice,val_iou,train_valid_images,val_valid_images,epoch_seconds
+1,0.6419836282730103,0.0,0.0,0.6323399543762207,0.0,0.0,4,4,0.15075549995526671

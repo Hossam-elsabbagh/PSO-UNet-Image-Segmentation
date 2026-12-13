@@ -1,0 +1,42 @@
+{
+  "ABC/501": {
+    "dice": 0.9255766934818692,
+    "flip_tta": true,
+    "images": 576,
+    "iou": 0.8735702650414573,
+    "pixel_accuracy": 0.9589245335923301,
+    "threshold": 0.4
+  },
+  "BA/501": {
+    "dice": 0.9167761537763808,
+    "flip_tta": true,
+    "images": 576,
+    "iou": 0.8614191975858476,
+    "pixel_accuracy": 0.9554294264978833,
+    "threshold": 0.5
+  },
+  "FA/501": {
+    "dice": 0.920373871922493,
+    "flip_tta": true,
+    "images": 576,
+    "iou": 0.8654590331845813,
+    "pixel_accuracy": 0.9561359849241045,
+    "threshold": 0.45
+  },
+  "baseline": {
+    "dice": 0.7938792788320117,
+    "flip_tta": false,
+    "images": 576,
+    "iou": 0.685349722703298,
+    "pixel_accuracy": 0.8735112531317605,
+    "threshold": 0.5
+  },
+  "pso": {
+    "dice": 0.8432655764950646,
+    "flip_tta": false,
+    "images": 576,
+    "iou": 0.7564938995573256,
+    "pixel_accuracy": 0.9048964066637887,
+    "threshold": 0.5
+  }
+}

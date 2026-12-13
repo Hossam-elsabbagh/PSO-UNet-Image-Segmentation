@@ -1,0 +1,20 @@
+{
+  "methods": [
+    "FIXED",
+    "PSO",
+    "GWO",
+    "ACO",
+    "ABC",
+    "FA",
+    "WOA",
+    "BA",
+    "CS",
+    "GA",
+    "DE",
+    "HS",
+    "RANDOM"
+  ],
+  "protocol": "95a6c6fc4dd20ccd44243e3196445e77c0f9f1367827c7a44a80f1ebd1f94c81",
+  "selection_sha256": "0b0127ff0b3b2709ad5f37fb9409af52fe618ed2796d604c82020bb188dd333f",
+  "test_access": false
+}

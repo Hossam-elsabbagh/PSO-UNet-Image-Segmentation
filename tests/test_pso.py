@@ -67,3 +67,21 @@ def test_invalid_dice_rejected():
     optimizer = ParticleSwarmOptimizer(bounds_from_config(CONFIG))
     with pytest.raises(ValueError):
         optimizer.observe(0, float("nan"))
+
+
+def test_swarm_improves_a_bounded_smooth_objective():
+    bounds = bounds_from_config(CONFIG)
+    optimum = np.array([0.6, 0.25, 0.8])
+    optimizer = ParticleSwarmOptimizer(bounds, particles=8, evaluation_rounds=20, seed=137)
+
+    def objective(params, _):
+        position = np.array([np.log10(params["learning_rate"]), params["dropout"],
+                             np.log10(params["weight_decay"])])
+        normalized = (position - bounds[:, 0]) / (bounds[:, 1] - bounds[:, 0])
+        return 1 - np.mean((normalized - optimum) ** 2)
+
+    result = optimizer.optimize(objective)
+    history = [row["global_best_dice"] for row in result["history"]]
+    assert all(a <= b for a, b in zip(history, history[1:]))
+    assert history[-1] > history[7]
+    assert history[-1] > 0.99
